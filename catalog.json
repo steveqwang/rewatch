@@ -2,9 +2,56 @@
   "version": 1,
   "home": "https://steveqwang.github.io/rewatch/",
   "timezone": "Asia/Shanghai",
-  "lastAdded": "2026-12-20",
-  "count": 23,
+  "lastAdded": "2026-12-21",
+  "count": 25,
   "items": [
+    {
+      "id": "xu-yuanchong-2021",
+      "cat": "人生纪实",
+      "kind": "人物访谈",
+      "name": "许渊冲翻译一句诗，为什么要把两个词倒过来？",
+      "title": "[面对面]许渊冲：百年译梦",
+      "intro": "面对硝烟和往脸上扑粉，英语里竟然能用同两个词来写。许渊冲讲起自己从报纸上借来的灵感，也讲别人为什么嫌他译得牵强。",
+      "note": "先试着翻译「不爱红装爱武装」，再听他把 face 和 powder 调换位置。英文读者得到了一组漂亮的双关，原诗里的颜色却淡了。如果只能保住一样，你会选哪样？",
+      "channel": "央视《面对面》",
+      "source": "央视网",
+      "language": "中文",
+      "url": "https://tv.cctv.com/2021/04/18/VIDEPWCzfohL3ssk5huqADQA210418.shtml",
+      "year": 2021,
+      "seconds": 1226,
+      "track": "历史精选",
+      "addedAt": "2026-12-21",
+      "topics": [
+        "人生纪实",
+        "人物访谈"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=xu-yuanchong-2021",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
+    {
+      "id": "tc4ROCJYbm0",
+      "cat": "技术与工程",
+      "kind": "技术纪实",
+      "name": "贝尔实验室怎样用五个小工具检查拼写？",
+      "title": "AT&T Archives: The UNIX Operating System",
+      "intro": "1982 年，布赖恩·克尼汉在终端前把英文句子拆成单词，转成小写，排序、去重，再跟词典比。程序跑通了，却把 Unix 也挑了出来。",
+      "note": "只有六分钟就看 04:56 到 10:52。每接上一个工具，先猜下一屏会剩下什么。等 Unix 被误报时，再想一想，你会改程序，还是改那份词典？",
+      "channel": "AT&T Tech Channel",
+      "source": "YouTube",
+      "language": "英文",
+      "url": "https://www.youtube.com/watch?v=tc4ROCJYbm0",
+      "year": 2012,
+      "seconds": 1647,
+      "track": "历史精选",
+      "addedAt": "2026-12-21",
+      "topics": [
+        "技术与工程"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=tc4ROCJYbm0",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
     {
       "id": "kaishan-2022",
       "cat": "人生纪实",
