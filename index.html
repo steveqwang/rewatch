@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="alternate" type="application/json" href="catalog.json" title="重看片单">
 <title>重看 · 视频精华库</title>
 <style>
@@ -23,10 +23,39 @@ nav{gap:clamp(16px,2vw,30px)}nav button{white-space:nowrap}.meta .added{margin-l
 @media(max-width:1010px){header{gap:18px}#about{font-size:0;margin-left:0}#about svg{width:22px;height:22px}.search input{width:116px}nav{gap:14px}}
 @media(max-width:830px){header{height:auto;flex-wrap:wrap;gap:0 14px;padding:16px 0 0}nav{order:4;width:100%;height:56px;justify-content:space-between;gap:5px;max-width:540px}nav button[aria-pressed=true]:after{bottom:7px}}
 @media(max-width:500px){.meta .added{font-size:10px}.meta .tag+.added{display:none}.intro h2{font-size:18px}.intro{gap:6px}.intro .total{font-size:12px}.switch{font-size:11px}.search input{width:clamp(74px,32vw,160px)}}
+.visual img{opacity:1}.visual{background:linear-gradient(135deg,#235254,#9c6634);text-align:left}.covertext{position:absolute;inset:0;display:grid;place-items:center;font:700 20px var(--serif);color:var(--fg);z-index:-2}
+.track{position:absolute;inset:auto 0 0;height:4px;background:#ffffff50;overflow:hidden;pointer-events:none;z-index:2}
+.track span{display:block;height:100%;background:#ff503e}
+.watched.at{color:white;background:#0c181be6;font-variant-numeric:tabular-nums}
+#feature .watched{left:auto;right:22px;top:20px}
+#feature .track{height:5px}
+#feature .actions{gap:8px}
+.progressBox{margin-top:12px;padding:14px 16px;border-radius:14px;background:#0c1213}
+.progressBox .row{justify-content:space-between;font-size:14px}
+.progressBox output{font-size:13px;font-variant-numeric:tabular-nums;color:var(--fg)}
+#erase{font-size:13px;color:var(--dim);padding:6px 0}
+#finished{padding:6px 14px;margin-left:auto}
+#scrub{width:100%;cursor:pointer;height:40px;padding:0;margin:0;background:transparent;accent-color:#ff5745;-webkit-appearance:none;appearance:none}
+#scrub::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(to right,#ff5745 var(--played),#404644 var(--played))}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;background:#ff5745;border:2px solid #ffb1a2;border-radius:50%;width:18px;height:18px;margin-top:-6px}
+#scrub::-moz-range-track{height:5px;background:#404644}#scrub::-moz-range-progress{height:5px;background:#ff5745}#scrub::-moz-range-thumb{border-radius:50%;width:16px;height:16px;background:#ff5745}
+#msg{font-size:13px;color:#b3c0bc;margin:10px 0}
+#screen{display:grid;place-items:center;width:100%;aspect-ratio:16/9;min-height:200px;background:black;border-radius:10px;overflow:hidden;margin-top:16px}
+#screen iframe{display:block;width:100%;height:100%;min-height:200px;border:0}
+#screen:not([hidden])~.actions .primary{background:#ffffff0a;color:var(--fg);border-color:#fff2}
+.inside .actions{margin:14px 0 10px}
+.inside .meta{padding-right:15px}
+dialog{overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1100px){header{gap:20px}nav{gap:16px}#about{margin-left:0;font-size:0}#about svg{width:21px;height:21px}.search input{width:118px}}
+@media(max-width:940px){header{height:auto;flex-wrap:wrap;gap:0 14px;padding:16px 0 0}nav{order:4;width:100%;height:56px;justify-content:space-between;gap:5px;max-width:540px}nav button[aria-pressed=true]:after{bottom:7px}}
+@media(max-width:690px){.watched{font-size:11px;left:6px;top:6px}.inside .actions .btn{padding:8px 12px}#screen{width:calc(100% + 20px);margin-left:-10px}.progressBox{padding:12px 14px}.inside .meta{padding-right:0}#feature .actions .btn{padding:8px 11px}#feature .actions{gap:7px}.caption{display:none}.search input{width:clamp(74px,32vw,150px)}}
+@media(max-width:374px){nav{font-size:12px}#feature .actions .btn{padding:8px}.brand{font-size:20px}}
+
 </style>
 <body>
 <header><div class="brand"><svg viewBox="0 0 40 40" fill="none"><path d="M7 12a16 16 0 1 1-1 15M7 3v10h10" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"/><path d="M16 14v14l12-7z" fill="currentColor"/></svg>重看</div>
-<nav><button data-tab="today">今日</button><button data-tab="week">最近 7 天</button><button data-tab="all">永久</button><button data-tab="saved">稍后看</button><button data-tab="done">已看完</button></nav>
+<nav><button data-tab="today">今日</button><button data-tab="week">最近 7 天</button><button data-tab="all">永久</button><button data-tab="watching">继续看</button><button data-tab="saved">稍后看</button><button data-tab="done">已看完</button></nav>
 <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" placeholder="搜片名、人物、主题" type="search" aria-label="搜索影片"></label>
 <button id="about" aria-label="选片说明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 10v7M12 6.5v2"/></svg> 选片说明</button></header>
 <main>
@@ -41,7 +70,7 @@ nav{gap:clamp(16px,2vw,30px)}nav button{white-space:nowrap}.meta .added{margin-l
 <dialog id="dialog"><button class="close" aria-label="关闭">×</button><div class="inside" id="inside"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
-const films=[{"title":"Man Spends 30 Years Turning Degraded Land into Massive Forest – Fools & Dreamers (Full Documentary)","channel":"Happen Films","url":"https://www.youtube.com/watch?v=3VZSJKbzyMc","year":2019,"seconds":1778,"refs":[["2019-09","https://news.ycombinator.com/item?id=21022310"],["2020-11","https://news.ycombinator.com/item?id=24972896"],["2021-10","https://news.ycombinator.com/item?id=28732729"],["2022-05","https://news.ycombinator.com/item?id=31271891"],["2025-10","https://news.ycombinator.com/item?id=45451322"]],"people":4,"id":"3VZSJKbzyMc","cat":"人生纪实","kind":"纪录片","name":"让森林自己长回来","intro":"在新西兰，牧场主们忙着铲除荆豆，植物学家休·威尔逊却把它留了下来。三十年后，灌木下长出了原生林。","note":"先想想荒坡上最缺什么。那片刺人的灌木能给幼树遮阴，等树冠合拢，喜光的荆豆又会退去。哪些看起来碍事的东西，其实在替下一阶段创造条件？","art":"forest","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["人生纪实"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=3VZSJKbzyMc"},{"title":"《人生第一次》 长大","channel":"央视网","url":"https://tv.cctv.com/2020/05/26/VIDEJIVPMutXyOwcgMnben50200526.shtml","year":2020,"seconds":1617,"refs":[],"id":"poem","cat":"人生纪实","kind":"纪录片","name":"大山里的孩子，为什么要写诗？","intro":"父母出门打工，孩子不哭不闹。直到老师让他们把想说的话写成诗。","note":"《人生第一次·长大》把课堂交给孩子。留意他们用哪些日常事物写想念，再回头看大人习惯说的那句「这孩子真懂事」。","art":"poem","addedAt":"2026-12-19","source":"央视网","language":"中文","track":"历史精选","extra":["2023 · 《人生第一次》的叙事研究","https://m.fx361.com/news/2023/0405/20544628.html"],"topics":["人生纪实"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=poem"},{"title":"The Backwards Brain Bicycle - Smarter Every Day 133","channel":"SmarterEveryDay","url":"https://www.youtube.com/watch?v=MFzDaBzBlL0","year":2015,"seconds":478,"refs":[["2016-08","https://news.ycombinator.com/item?id=12262338"],["2017-03","https://news.ycombinator.com/item?id=13913104"],["2018-12","https://news.ycombinator.com/item?id=18581067"],["2018-12","https://news.ycombinator.com/item?id=18582734"]],"people":4,"id":"MFzDaBzBlL0","cat":"思考与选择","kind":"实验短片","name":"会骑车的人，反而学不会了","intro":"车把向左拧，前轮向右转。规则一句话就懂，身体却花了几个月才学会。","note":"看完反向车，再看他骑回普通车的样子。找一个你已经能给别人讲清楚的技能，试试离开提示还能不能做出来。","art":"bike","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["思考与选择"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=MFzDaBzBlL0"},{"title":"Jim Simons (full length interview) - Numberphile","channel":"Numberphile2","url":"https://www.youtube.com/watch?v=QNznD9hMEh0","year":2015,"seconds":3643,"refs":[["2015-09","https://news.ycombinator.com/item?id=10168934"],["2015-10","https://news.ycombinator.com/item?id=10355756"],["2016-05","https://news.ycombinator.com/item?id=11770761"],["2017-08","https://news.ycombinator.com/item?id=15029276"],["2019-09","https://news.ycombinator.com/item?id=20941488"],["2019-11","https://news.ycombinator.com/item?id=21423872"],["2019-11","https://news.ycombinator.com/item?id=21506006"],["2020-01","https://news.ycombinator.com/item?id=22182800"],["2021-01","https://news.ycombinator.com/item?id=25891517"],["2022-05","https://news.ycombinator.com/item?id=31326759"],["2022-06","https://news.ycombinator.com/item?id=31721397"],["2023-02","https://news.ycombinator.com/item?id=34759598"],["2023-07","https://news.ycombinator.com/item?id=36697759"],["2024-05","https://news.ycombinator.com/item?id=40323065"]],"people":11,"id":"QNznD9hMEh0","cat":"投资与商业","kind":"人物访谈","name":"西蒙斯谈数学、交易与运气","intro":"一位数学家开始研究市场。听他怎么挑合作者，又把成功里的哪一部分归给运气。","note":"先把回报数字搁在一边。听 Jim Simons 讲数学研究和组建团队的共同点，也留意他有哪些事无法解释。这段访谈没有提供能直接照搬的交易策略。","art":"simons","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["投资与商业","人物访谈"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=QNznD9hMEh0"},{"title":"Why It Was Almost Impossible to Make the Blue LED","channel":"Veritasium","url":"https://www.youtube.com/watch?v=AF8d72mA41M","year":2024,"seconds":2025,"refs":[["2024-02","https://news.ycombinator.com/item?id=39538867"],["2024-03","https://news.ycombinator.com/item?id=39688801"],["2024-03","https://news.ycombinator.com/item?id=39741345"],["2024-03","https://news.ycombinator.com/item?id=39747672"],["2024-09","https://news.ycombinator.com/item?id=41526611"],["2024-11","https://news.ycombinator.com/item?id=42189041"],["2025-04","https://news.ycombinator.com/item?id=43719273"],["2025-06","https://news.ycombinator.com/item?id=44299337"],["2026-03","https://news.ycombinator.com/item?id=47470311"],["2026-03","https://news.ycombinator.com/item?id=47513067"]],"people":10,"id":"AF8d72mA41M","cat":"技术与工程","kind":"人物纪实","name":"蓝色 LED，为什么偏偏蓝色这么难？","intro":"红光和绿光都有了。为了补上最后一种颜色，中村修二先得改造手边的设备。","note":"把片中的困难拆开看。材料选择、制造设备、公司愿意等多久，分别改变了哪一次实验？成功之后再讲坚持，很容易漏掉每次改方向的证据。","art":"led","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","alt":["B 站 · 中文版","https://www.bilibili.com/video/BV1wi421f71U/"],"topics":["技术与工程"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=AF8d72mA41M"},{"title":"《人生第一次》 告别","channel":"央视网","url":"https://tv.cctv.com/2020/06/06/VIDECOI7SJbi3WgwD9dySrJ6200606.shtml","year":2020,"seconds":1617,"refs":[],"id":"farm","cat":"人生纪实","kind":"纪录片","name":"当老伴开始忘记我","intro":"巢文臻去养护院看妻子。两个人共同生活了几十年，如今连认出彼此也成了难事。","note":"《人生第一次·告别》记录了几种告别。看这对夫妻时，留意记忆对不上以后，他们还能一起做什么。片中涉及病痛和离别。","art":"window","addedAt":"2026-12-19","source":"央视网","language":"中文","track":"历史精选","extra":["2021 · 数英对《告别》的回顾","https://www.digitaling.com/articles/594488.html"],"topics":["人生纪实"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=farm"},{"title":"10 Things I Regret About Node.js - Ryan Dahl - JSConf EU","channel":"JSConf","url":"https://www.youtube.com/watch?v=M3BM9TB-8yA","year":2018,"seconds":1602,"refs":[["2020-06","https://news.ycombinator.com/item?id=23462948"],["2020-06","https://news.ycombinator.com/item?id=23593195"],["2020-06","https://news.ycombinator.com/item?id=23607367"],["2020-12","https://news.ycombinator.com/item?id=25367704"],["2021-02","https://news.ycombinator.com/item?id=26215642"],["2023-01","https://news.ycombinator.com/item?id=34468836"]],"people":6,"id":"M3BM9TB-8yA","cat":"技术与工程","kind":"技术演讲","name":"Node.js 作者重审自己的十个决定","intro":"当初为开发者省下的一点麻烦，几年后成了整个生态都得背的包袱。","note":"听 Ryan Dahl 讲模块查找和包管理。选一项你也曾做过的设计，写出当时的便利、后来谁承担成本，以及为什么想改的时候已经很难改。","art":"node","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["技术与工程"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=M3BM9TB-8yA"},{"title":"How The Economic Machine Works by Ray Dalio","channel":"Principles by Ray Dalio","url":"https://www.youtube.com/watch?v=PHe0bXAIuk0","year":2013,"seconds":1860,"refs":[["2014-03","https://news.ycombinator.com/item?id=7323855"],["2016-01","https://news.ycombinator.com/item?id=10880669"],["2016-09","https://news.ycombinator.com/item?id=12421589"],["2016-12","https://news.ycombinator.com/item?id=13245147"],["2018-04","https://news.ycombinator.com/item?id=16747290"],["2018-06","https://news.ycombinator.com/item?id=17207471"],["2018-09","https://news.ycombinator.com/item?id=17962735"],["2019-12","https://news.ycombinator.com/item?id=21902621"],["2021-04","https://news.ycombinator.com/item?id=26852276"],["2021-12","https://news.ycombinator.com/item?id=29524095"],["2022-01","https://news.ycombinator.com/item?id=29855787"],["2022-07","https://news.ycombinator.com/item?id=31953656"],["2022-07","https://news.ycombinator.com/item?id=32267236"],["2022-08","https://news.ycombinator.com/item?id=32330160"],["2023-03","https://news.ycombinator.com/item?id=35260035"],["2023-10","https://news.ycombinator.com/item?id=37957989"],["2025-01","https://news.ycombinator.com/item?id=42853150"],["2026-06","https://news.ycombinator.com/item?id=48558396"]],"people":18,"id":"PHe0bXAIuk0","cat":"投资与商业","kind":"动画讲解","name":"借来的一块钱，如何穿过整个经济？","intro":"从一笔最普通的交易开始，沿着买家的支出，找到卖家的收入和下一笔借款。","note":"达利欧用一套简化模型解释信用与周期。跟着动画画一遍现金流，再找一个模型没有交代的因素。别拿动画里的周期长度给市场择时。","art":"credit","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","alt":["B 站 · 中文首集","https://www.bilibili.com/video/BV1aJ411t77a/"],"topics":["投资与商业"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=PHe0bXAIuk0"},{"title":"Nebraska retiree uses earths's heat to grow oranges in snow","channel":"Kirsten Dirksen","url":"https://www.youtube.com/watch?v=ZD_3_gsgsnk","year":2018,"seconds":1097,"refs":[["2019-06","https://news.ycombinator.com/item?id=20246933"],["2021-10","https://news.ycombinator.com/item?id=29007857"],["2023-01","https://news.ycombinator.com/item?id=34280154"],["2026-07","https://news.ycombinator.com/item?id=48741713"]],"people":4,"id":"ZD_3_gsgsnk","cat":"人生纪实","kind":"实地探访","name":"退休邮差在雪地里种橙子","intro":"美国内布拉斯加州的冬天，一座温室借地下相对稳定的温度，让橙子挂在枝头。","note":"看 Russ Finch 怎么安排温室的高度、管道和气流。省下供暖开支的同时，他把成本挪到了哪些材料和前期施工上？","art":"orange","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["人生纪实"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=ZD_3_gsgsnk"},{"title":"[视频]【大国工匠】火箭“心脏”焊接人高凤林","channel":"央视网","url":"https://tv.cctv.com/2015/04/30/VIDE1430393219363642.shtml","year":2015,"seconds":402,"refs":[],"id":"rocket","cat":"技术与工程","kind":"人物短片","name":"焊一台火箭发动机，难在哪儿？","intro":"高凤林面对的是薄得经不起失手的金属。焊枪稍微多停一瞬，结果就变了。","note":"《大国工匠》用几分钟把「手艺好」拆成能观察的动作。看他怎样控制时间、温度和手上的稳定性，再想想自己工作里最难教给新人的那一步。","art":"spark","addedAt":"2026-12-19","source":"央视网","language":"中文","track":"历史精选","topics":["技术与工程"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=rocket"},{"title":"Jeff Bezos - Regret Minimization Framework","channel":"Micky Thompson","url":"https://www.youtube.com/watch?v=jwG_qR6XmDQ","year":2008,"seconds":159,"refs":[["2010-05","https://news.ycombinator.com/item?id=1324100"],["2013-09","https://news.ycombinator.com/item?id=6401943"],["2016-11","https://news.ycombinator.com/item?id=12941684"],["2018-04","https://news.ycombinator.com/item?id=16799306"],["2020-05","https://news.ycombinator.com/item?id=23102447"]],"people":5,"id":"jwG_qR6XmDQ","cat":"思考与选择","kind":"访谈片段","name":"贝索斯做决定前，先把自己想成八十岁","intro":"离开华尔街还是留下？他把眼前的奖金和几十年后的遗憾放到一起比较。","note":"这段回忆容易让人只看见创业成功的结局。把结局换成失败，再问一次，自己能否接受当年放弃的东西？","art":"time","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["思考与选择"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=jwG_qR6XmDQ"},{"title":"Quants | The Alchemists of Wall Street | VPRO documentary","channel":"vpro documentary","url":"https://www.youtube.com/watch?v=ed2FWNWwE3I","year":2010,"seconds":2869,"refs":[["2013-10","https://news.ycombinator.com/item?id=6628049"],["2021-01","https://news.ycombinator.com/item?id=25972963"]],"people":2,"id":"ed2FWNWwE3I","cat":"投资与商业","kind":"纪录片","name":"华尔街的炼金术士","intro":"把市场写成方程的人，如何看待模型走出实验室之后的后果？","note":"这部荷兰纪录片带着金融危机过后的追问。可以接着西蒙斯的访谈看，分清个人研究的成功与许多机构同时使用相似模型的风险。","art":"quant","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["投资与商业"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=ed2FWNWwE3I"},{"title":"Zipline - How Rwanda Built A Drone Delivery Service","channel":"Real Engineering","url":"https://www.youtube.com/watch?v=jEbRVNxL44c","year":2019,"seconds":706,"refs":[["2019-08","https://news.ycombinator.com/item?id=20622605"],["2019-09","https://news.ycombinator.com/item?id=21020998"],["2020-06","https://news.ycombinator.com/item?id=23448100"],["2021-08","https://news.ycombinator.com/item?id=28070186"],["2021-08","https://news.ycombinator.com/item?id=28071975"],["2021-08","https://news.ycombinator.com/item?id=28262943"],["2022-04","https://news.ycombinator.com/item?id=31147012"],["2023-09","https://news.ycombinator.com/item?id=37580990"],["2023-09","https://news.ycombinator.com/item?id=37581634"]],"people":9,"id":"jEbRVNxL44c","cat":"技术与工程","kind":"工程短片","name":"在卢旺达，血液怎样从天而降？","intro":"一架没有跑道可用的无人机，如何把急需的物资送到医院，还能回来再飞一次？","note":"把这条运输线按发射、投递、回收画出来。留意工程师把复杂度放在了出发地还是目的地，这会决定多接入一家医院要付出什么。","art":"plane","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["技术与工程"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=jEbRVNxL44c"},{"title":"[面对面]共和国功勋人物① 樊锦诗：心归处是敦煌","channel":"央视网","url":"https://tv.cctv.com/2022/10/01/VIDENFhcPgOzTrSOlduLTfKd221001.shtml","year":2022,"seconds":2394,"refs":[],"id":"cave","cat":"人生纪实","kind":"人物访谈","name":"樊锦诗，心归处是敦煌","intro":"1963 年，她从北大毕业来到敦煌。59 年后，在上海治完病，她又回去了。","note":"《面对面》这次采访有一个具体的时间点。一个已经可以交班的人，为什么还惦记着回到现场？听她怎样讲那件尚未完成的事。","art":"desert","addedAt":"2026-12-19","source":"央视网","language":"中文","track":"历史精选","topics":["人生纪实","人物访谈"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=cave"},{"title":"Inside the Mind of a Master Procrastinator | Tim Urban | TED","channel":"TED","url":"https://www.youtube.com/watch?v=arj7oStGLkU","year":2016,"seconds":844,"refs":[["2016-06","https://news.ycombinator.com/item?id=11930355"],["2017-09","https://news.ycombinator.com/item?id=15171383"],["2021-01","https://news.ycombinator.com/item?id=25831578"],["2022-01","https://news.ycombinator.com/item?id=29967713"],["2023-05","https://news.ycombinator.com/item?id=35952165"]],"people":5,"id":"arj7oStGLkU","cat":"思考与选择","kind":"演讲","name":"最容易被拖掉的事，没有截止日期","intro":"Tim Urban 把拖延画成一场闹剧。到最后，一张按周划分的人生表让笑话停了下来。","note":"先想一件一直有人催你做的事，再想一件永远没人催的事。两者哪件更可能在几年后，让你后悔一直没开始？","art":"calendar","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","alt":["B 站 · 中文版","https://www.bilibili.com/video/BV1M34y1D7ix/"],"topics":["思考与选择"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=arj7oStGLkU"},{"title":"Shenzhen: The Silicon Valley of Hardware (Full Documentary) | Future Cities | WIRED","channel":"WIRED Investigations","url":"https://www.youtube.com/watch?v=SGJ5cZnoodY","year":2016,"seconds":4071,"refs":[["2016-10","https://news.ycombinator.com/item?id=12767698"],["2017-01","https://news.ycombinator.com/item?id=13534113"],["2017-04","https://news.ycombinator.com/item?id=14061364"],["2017-08","https://news.ycombinator.com/item?id=14979334"],["2018-07","https://news.ycombinator.com/item?id=17539263"],["2018-12","https://news.ycombinator.com/item?id=18717594"],["2020-01","https://news.ycombinator.com/item?id=21987648"],["2022-09","https://news.ycombinator.com/item?id=32804101"]],"people":8,"id":"SGJ5cZnoodY","cat":"投资与商业","kind":"纪录片","name":"深圳，做出第一台样机有多快？","intro":"跟着 WIRED 走进当年的电子市场和工厂，看一张设计图怎样变成手里能用的东西。","note":"把它当作 2016 年的现场记录。留意最省时间的环节究竟是拿到零件、找到懂行的人，还是当天就能把错误改掉。","art":"city","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["投资与商业"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=SGJ5cZnoodY"},{"title":"Steve Jobs' 2005 Stanford Commencement Address","channel":"Stanford","url":"https://www.youtube.com/watch?v=UF8uR6Z6KLc","year":2008,"seconds":905,"refs":[["2009-04","https://news.ycombinator.com/item?id=547963"],["2011-04","https://news.ycombinator.com/item?id=2405299"],["2014-01","https://news.ycombinator.com/item?id=7084193"],["2015-12","https://news.ycombinator.com/item?id=10795132"],["2016-12","https://news.ycombinator.com/item?id=13207672"],["2022-06","https://news.ycombinator.com/item?id=31747754"],["2022-06","https://news.ycombinator.com/item?id=31886673"],["2022-09","https://news.ycombinator.com/item?id=32763811"],["2023-02","https://news.ycombinator.com/item?id=34802748"]],"people":9,"id":"UF8uR6Z6KLc","cat":"思考与选择","kind":"毕业演讲","name":"乔布斯回头看，那堂没用的书法课","intro":"退学、被自己创办的公司解雇、面对死亡。三个故事里，哪件事在发生时就看得出意义？","note":"2005 年斯坦福毕业典礼。听他怎么把过去的点连成线，再替那些最终没有连起来的尝试留个位置。","art":"type","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["思考与选择"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=UF8uR6Z6KLc"},{"title":"William Ackman: Everything You Need to Know About Finance and Investing in Under an Hour | Big Think","channel":"Big Think","url":"https://www.youtube.com/watch?v=WEDIj9JBTC8","year":2012,"seconds":2637,"refs":[["2015-08","https://news.ycombinator.com/item?id=10020780"],["2020-04","https://news.ycombinator.com/item?id=22867138"],["2020-07","https://news.ycombinator.com/item?id=23953443"]],"people":3,"id":"WEDIj9JBTC8","cat":"投资与商业","kind":"案例讲解","name":"从一家柠檬水摊读懂一门生意","intro":"租设备、买原料、卖饮料。账上赚到的钱，为什么未必能装进口袋？","note":"比尔·阿克曼用一个小生意解释财务报表。暂停在扩张之前，自己算一遍还要投进去多少钱。这里只取会计示例，片中市场背景属于当年。","art":"lemon","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["投资与商业"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=WEDIj9JBTC8"},{"title":"Life is easy. Why do we make it so hard? | Jon Jandai | TEDxDoiSuthep","channel":"TEDx Talks","url":"https://www.youtube.com/watch?v=21j_OCNLuYg","year":2011,"seconds":910,"refs":[["2015-04","https://news.ycombinator.com/item?id=9430184"],["2021-08","https://news.ycombinator.com/item?id=28256332"],["2025-02","https://news.ycombinator.com/item?id=42991359"]],"people":3,"id":"21j_OCNLuYg","cat":"思考与选择","kind":"亲历演讲","name":"离开曼谷后，他亲手盖起了房子","intro":"泰国农民 Jon Jandai 讲自己怎样重新安排食物、住房和每天的劳动。","note":"听他讲完轻松的一面，再把土地、时间、亲友协作写进成本。哪些改变可以借鉴，哪些只有在他的处境里才成立？","art":"house","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["思考与选择"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=21j_OCNLuYg"},{"title":"AlphaGo - The Movie | Full award-winning documentary","channel":"Google DeepMind","url":"https://www.youtube.com/watch?v=WXuK6gekU1Y","year":2020,"seconds":5428,"refs":[["2020-04","https://news.ycombinator.com/item?id=22754703"],["2020-08","https://news.ycombinator.com/item?id=24309201"],["2021-05","https://news.ycombinator.com/item?id=27346880"],["2022-01","https://news.ycombinator.com/item?id=30145235"],["2022-09","https://news.ycombinator.com/item?id=32804101"],["2023-11","https://news.ycombinator.com/item?id=38306577"],["2024-03","https://news.ycombinator.com/item?id=39760111"],["2025-04","https://news.ycombinator.com/item?id=43714245"],["2025-09","https://news.ycombinator.com/item?id=45401683"],["2025-11","https://news.ycombinator.com/item?id=46091254"]],"people":10,"id":"WXuK6gekU1Y","cat":"人生纪实","kind":"纪录长片","name":"李世石面对的那一步棋","intro":"2016 年的人机大战。跟着镜头看棋手和工程师怎样应对自己完全没料到的一手。","note":"适合留出一个完整的晚上。第二局第 37 手和第四局第 78 手之后，观察两边的人各用了多久才开始重新判断局面。","art":"go","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["人生纪实"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=WXuK6gekU1Y"},{"id":"kaishan-2022","cat":"人生纪实","kind":"人物纪实","name":"守岛的人，什么时候能回家？","title":"《焦点访谈》20220403 缅怀·前行 不变的坚守","intro":"王仕花把两岁的女儿托给婆婆，辞去教师工作，上岛陪丈夫。夫妻俩守了 32 年。后来，岛上换成了三人一班。","note":"留意两处不太起眼的细节。过去夫妻俩靠接雨水过日子，后来岛上有了淡化设备，值班的人却仍会被风浪困住。把这份工作交给下一代，哪些难题能靠设备解决，哪些得靠有人来换班？","channel":"央视《焦点访谈》","source":"央视网","language":"中文","url":"https://tv.cctv.com/2022/04/03/VIDEZ8AVA7XRNID1gKf8wj73220403.shtml","year":2022,"seconds":909,"track":"历史精选","addedAt":"2026-12-20","extra":["央视节目文字稿","https://news.cctv.com/2022/04/04/ARTIh8Xd8cEoWpZwadGApp3O220404.shtml"],"refs":[],"art":"house","topics":["人生纪实"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=kaishan-2022"},{"id":"jbkSRLYSojo","cat":"思考与选择","kind":"数据可视化","name":"把中国这个气泡拆开，平均数藏住了什么？","title":"Hans Rosling’s 200 Countries, 200 Years, 4 Minutes · The Joy of Stats","intro":"汉斯·罗斯林让两百年的收入和寿命变化在空中跑了一遍。快结束时，他把代表中国的一个气泡拆成了许多个。","note":"看到上海和贵州分开时，回想一下，刚才那个全国平均值让你以为自己知道了什么？下次看到行业平均工资，也可以先问一句，按城市、岗位或工龄拆开，结论还一样吗？片中数据止于当年。","channel":"BBC","source":"YouTube","language":"英文","url":"https://www.youtube.com/watch?v=jbkSRLYSojo","year":2010,"seconds":288,"track":"历史精选","addedAt":"2026-12-20","extra":["英文逐字稿 · 找 Figure 4.27","https://socialsci.libretexts.org/Bookshelves/Sociology/Cultural_Sociology_and_Social_Problems/Changing_Society_%28Krouskop_Cushing_Puttman_and_Temple%29/zz%253A_Back_Matter/23%253A_Transcripts"],"refs":[],"art":"quant","topics":["思考与选择"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=jbkSRLYSojo"},{"id":"spUNpyF58BY","cat":"技术与工程","kind":"动画讲解","name":"把声音绕成一圈，怎么就听出了不同的音？","title":"But what is the Fourier Transform? A visual introduction.","intro":"把一条声波曲线像金属丝一样绕在圆上。绕得快一点或慢一点，图形的重心就会移动。这个小点能帮你找出混在一起的音。","note":"先只盯住代表重心的小点。改变绕圆的速度时，什么时候各圈正好互相抵消，什么时候会一起偏向一边？等你能猜到小点往哪儿跑，再回头看频谱上的尖峰。","channel":"3Blue1Brown","source":"YouTube","language":"英文","url":"https://www.youtube.com/watch?v=spUNpyF58BY","year":2018,"seconds":1182,"track":"历史精选","addedAt":"2026-12-20","extra":["3Blue1Brown 图文推导","https://www.3blue1brown.com/lessons/fourier-transforms/"],"refs":[],"art":"simons","alt":["B 站 · 官方双语","https://www.bilibili.com/video/BV1pW411J7s8/"],"topics":["技术与工程"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=spUNpyF58BY"},{"id":"xu-yuanchong-2021","cat":"人生纪实","kind":"人物访谈","name":"许渊冲翻译一句诗，为什么要把两个词倒过来？","title":"[面对面]许渊冲：百年译梦","intro":"面对硝烟和往脸上扑粉，英语里竟然能用同两个词来写。许渊冲讲起自己从报纸上借来的灵感，也讲别人为什么嫌他译得牵强。","note":"先试着翻译「不爱红装爱武装」，再听他把 face 和 powder 调换位置。英文读者得到了一组漂亮的双关，原诗里的颜色却淡了。如果只能保住一样，你会选哪样？","channel":"央视《面对面》","source":"央视网","language":"中文","url":"https://tv.cctv.com/2021/04/18/VIDEPWCzfohL3ssk5huqADQA210418.shtml","year":2021,"seconds":1226,"track":"历史精选","addedAt":"2026-12-21","extra":["央视新闻 · 许渊冲专访实录","https://m.news.cctv.com/2021/04/18/ARTIfQVMR8Tjo7BMRuGFqz42210418.shtml"],"refs":[],"art":"type","topics":["人生纪实","人物访谈"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=xu-yuanchong-2021"},{"id":"tc4ROCJYbm0","cat":"技术与工程","kind":"技术纪实","name":"贝尔实验室怎样用五个小工具检查拼写？","title":"AT&T Archives: The UNIX Operating System","intro":"1982 年，布赖恩·克尼汉在终端前把英文句子拆成单词，转成小写，排序、去重，再跟词典比。程序跑通了，却把 Unix 也挑了出来。","note":"只有六分钟就看 04:56 到 10:52。每接上一个工具，先猜下一屏会剩下什么。等 Unix 被误报时，再想一想，你会改程序，还是改那份词典？","channel":"AT&T Tech Channel","source":"YouTube","language":"英文","url":"https://www.youtube.com/watch?v=tc4ROCJYbm0","year":2012,"seconds":1647,"track":"历史精选","addedAt":"2026-12-21","extra":["用今天的工具复现片中示例","https://github.com/watson/old-unix-spell-checker"],"refs":[],"art":"time","topics":["技术与工程"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=tc4ROCJYbm0"}];
+const films=[{"title":"Man Spends 30 Years Turning Degraded Land into Massive Forest – Fools & Dreamers (Full Documentary)","channel":"Happen Films","url":"https://www.youtube.com/watch?v=3VZSJKbzyMc","year":2019,"seconds":1778,"refs":[["2019-09","https://news.ycombinator.com/item?id=21022310"],["2020-11","https://news.ycombinator.com/item?id=24972896"],["2021-10","https://news.ycombinator.com/item?id=28732729"],["2022-05","https://news.ycombinator.com/item?id=31271891"],["2025-10","https://news.ycombinator.com/item?id=45451322"]],"people":4,"id":"3VZSJKbzyMc","cat":"人生纪实","kind":"纪录片","name":"让森林自己长回来","intro":"在新西兰，牧场主们忙着铲除荆豆，植物学家休·威尔逊却把它留了下来。三十年后，灌木下长出了原生林。","note":"先想想荒坡上最缺什么。那片刺人的灌木能给幼树遮阴，等树冠合拢，喜光的荆豆又会退去。哪些看起来碍事的东西，其实在替下一阶段创造条件？","art":"forest","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["人生纪实"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=3VZSJKbzyMc"},{"title":"《人生第一次》 长大","channel":"央视网","url":"https://tv.cctv.com/2020/05/26/VIDEJIVPMutXyOwcgMnben50200526.shtml","year":2020,"seconds":1617,"refs":[],"id":"poem","cat":"人生纪实","kind":"纪录片","name":"大山里的孩子，为什么要写诗？","intro":"父母出门打工，孩子不哭不闹。直到老师让他们把想说的话写成诗。","note":"《人生第一次·长大》把课堂交给孩子。留意他们用哪些日常事物写想念，再回头看大人习惯说的那句「这孩子真懂事」。","art":"poem","addedAt":"2026-12-19","source":"央视网","language":"中文","track":"历史精选","extra":["2023 · 《人生第一次》的叙事研究","https://m.fx361.com/news/2023/0405/20544628.html"],"topics":["人生纪实"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=poem"},{"title":"The Backwards Brain Bicycle - Smarter Every Day 133","channel":"SmarterEveryDay","url":"https://www.youtube.com/watch?v=MFzDaBzBlL0","year":2015,"seconds":478,"refs":[["2016-08","https://news.ycombinator.com/item?id=12262338"],["2017-03","https://news.ycombinator.com/item?id=13913104"],["2018-12","https://news.ycombinator.com/item?id=18581067"],["2018-12","https://news.ycombinator.com/item?id=18582734"]],"people":4,"id":"MFzDaBzBlL0","cat":"思考与选择","kind":"实验短片","name":"会骑车的人，反而学不会了","intro":"车把向左拧，前轮向右转。规则一句话就懂，身体却花了几个月才学会。","note":"看完反向车，再看他骑回普通车的样子。找一个你已经能给别人讲清楚的技能，试试离开提示还能不能做出来。","art":"bike","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["思考与选择"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=MFzDaBzBlL0"},{"title":"Jim Simons (full length interview) - Numberphile","channel":"Numberphile2","url":"https://www.youtube.com/watch?v=QNznD9hMEh0","year":2015,"seconds":3643,"refs":[["2015-09","https://news.ycombinator.com/item?id=10168934"],["2015-10","https://news.ycombinator.com/item?id=10355756"],["2016-05","https://news.ycombinator.com/item?id=11770761"],["2017-08","https://news.ycombinator.com/item?id=15029276"],["2019-09","https://news.ycombinator.com/item?id=20941488"],["2019-11","https://news.ycombinator.com/item?id=21423872"],["2019-11","https://news.ycombinator.com/item?id=21506006"],["2020-01","https://news.ycombinator.com/item?id=22182800"],["2021-01","https://news.ycombinator.com/item?id=25891517"],["2022-05","https://news.ycombinator.com/item?id=31326759"],["2022-06","https://news.ycombinator.com/item?id=31721397"],["2023-02","https://news.ycombinator.com/item?id=34759598"],["2023-07","https://news.ycombinator.com/item?id=36697759"],["2024-05","https://news.ycombinator.com/item?id=40323065"]],"people":11,"id":"QNznD9hMEh0","cat":"投资与商业","kind":"人物访谈","name":"西蒙斯谈数学、交易与运气","intro":"一位数学家开始研究市场。听他怎么挑合作者，又把成功里的哪一部分归给运气。","note":"先把回报数字搁在一边。听 Jim Simons 讲数学研究和组建团队的共同点，也留意他有哪些事无法解释。这段访谈没有提供能直接照搬的交易策略。","art":"simons","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["投资与商业","人物访谈"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=QNznD9hMEh0"},{"title":"Why It Was Almost Impossible to Make the Blue LED","channel":"Veritasium","url":"https://www.youtube.com/watch?v=AF8d72mA41M","year":2024,"seconds":2025,"refs":[["2024-02","https://news.ycombinator.com/item?id=39538867"],["2024-03","https://news.ycombinator.com/item?id=39688801"],["2024-03","https://news.ycombinator.com/item?id=39741345"],["2024-03","https://news.ycombinator.com/item?id=39747672"],["2024-09","https://news.ycombinator.com/item?id=41526611"],["2024-11","https://news.ycombinator.com/item?id=42189041"],["2025-04","https://news.ycombinator.com/item?id=43719273"],["2025-06","https://news.ycombinator.com/item?id=44299337"],["2026-03","https://news.ycombinator.com/item?id=47470311"],["2026-03","https://news.ycombinator.com/item?id=47513067"]],"people":10,"id":"AF8d72mA41M","cat":"技术与工程","kind":"人物纪实","name":"蓝色 LED，为什么偏偏蓝色这么难？","intro":"红光和绿光都有了。为了补上最后一种颜色，中村修二先得改造手边的设备。","note":"把片中的困难拆开看。材料选择、制造设备、公司愿意等多久，分别改变了哪一次实验？成功之后再讲坚持，很容易漏掉每次改方向的证据。","art":"led","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","alt":["B 站 · 中文版","https://www.bilibili.com/video/BV1wi421f71U/"],"topics":["技术与工程"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=AF8d72mA41M"},{"title":"《人生第一次》 告别","channel":"央视网","url":"https://tv.cctv.com/2020/06/06/VIDECOI7SJbi3WgwD9dySrJ6200606.shtml","year":2020,"seconds":1617,"refs":[],"id":"farm","cat":"人生纪实","kind":"纪录片","name":"当老伴开始忘记我","intro":"巢文臻去养护院看妻子。两个人共同生活了几十年，如今连认出彼此也成了难事。","note":"《人生第一次·告别》记录了几种告别。看这对夫妻时，留意记忆对不上以后，他们还能一起做什么。片中涉及病痛和离别。","art":"window","addedAt":"2026-12-19","source":"央视网","language":"中文","track":"历史精选","extra":["2021 · 数英对《告别》的回顾","https://www.digitaling.com/articles/594488.html"],"topics":["人生纪实"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=farm"},{"title":"10 Things I Regret About Node.js - Ryan Dahl - JSConf EU","channel":"JSConf","url":"https://www.youtube.com/watch?v=M3BM9TB-8yA","year":2018,"seconds":1602,"refs":[["2020-06","https://news.ycombinator.com/item?id=23462948"],["2020-06","https://news.ycombinator.com/item?id=23593195"],["2020-06","https://news.ycombinator.com/item?id=23607367"],["2020-12","https://news.ycombinator.com/item?id=25367704"],["2021-02","https://news.ycombinator.com/item?id=26215642"],["2023-01","https://news.ycombinator.com/item?id=34468836"]],"people":6,"id":"M3BM9TB-8yA","cat":"技术与工程","kind":"技术演讲","name":"Node.js 作者重审自己的十个决定","intro":"当初为开发者省下的一点麻烦，几年后成了整个生态都得背的包袱。","note":"听 Ryan Dahl 讲模块查找和包管理。选一项你也曾做过的设计，写出当时的便利、后来谁承担成本，以及为什么想改的时候已经很难改。","art":"node","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["技术与工程"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=M3BM9TB-8yA"},{"title":"How The Economic Machine Works by Ray Dalio","channel":"Principles by Ray Dalio","url":"https://www.youtube.com/watch?v=PHe0bXAIuk0","year":2013,"seconds":1860,"refs":[["2014-03","https://news.ycombinator.com/item?id=7323855"],["2016-01","https://news.ycombinator.com/item?id=10880669"],["2016-09","https://news.ycombinator.com/item?id=12421589"],["2016-12","https://news.ycombinator.com/item?id=13245147"],["2018-04","https://news.ycombinator.com/item?id=16747290"],["2018-06","https://news.ycombinator.com/item?id=17207471"],["2018-09","https://news.ycombinator.com/item?id=17962735"],["2019-12","https://news.ycombinator.com/item?id=21902621"],["2021-04","https://news.ycombinator.com/item?id=26852276"],["2021-12","https://news.ycombinator.com/item?id=29524095"],["2022-01","https://news.ycombinator.com/item?id=29855787"],["2022-07","https://news.ycombinator.com/item?id=31953656"],["2022-07","https://news.ycombinator.com/item?id=32267236"],["2022-08","https://news.ycombinator.com/item?id=32330160"],["2023-03","https://news.ycombinator.com/item?id=35260035"],["2023-10","https://news.ycombinator.com/item?id=37957989"],["2025-01","https://news.ycombinator.com/item?id=42853150"],["2026-06","https://news.ycombinator.com/item?id=48558396"]],"people":18,"id":"PHe0bXAIuk0","cat":"投资与商业","kind":"动画讲解","name":"借来的一块钱，如何穿过整个经济？","intro":"从一笔最普通的交易开始，沿着买家的支出，找到卖家的收入和下一笔借款。","note":"达利欧用一套简化模型解释信用与周期。跟着动画画一遍现金流，再找一个模型没有交代的因素。别拿动画里的周期长度给市场择时。","art":"credit","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","alt":["B 站 · 中文首集","https://www.bilibili.com/video/BV1aJ411t77a/"],"topics":["投资与商业"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=PHe0bXAIuk0"},{"title":"Nebraska retiree uses earths's heat to grow oranges in snow","channel":"Kirsten Dirksen","url":"https://www.youtube.com/watch?v=ZD_3_gsgsnk","year":2018,"seconds":1097,"refs":[["2019-06","https://news.ycombinator.com/item?id=20246933"],["2021-10","https://news.ycombinator.com/item?id=29007857"],["2023-01","https://news.ycombinator.com/item?id=34280154"],["2026-07","https://news.ycombinator.com/item?id=48741713"]],"people":4,"id":"ZD_3_gsgsnk","cat":"人生纪实","kind":"实地探访","name":"退休邮差在雪地里种橙子","intro":"美国内布拉斯加州的冬天，一座温室借地下相对稳定的温度，让橙子挂在枝头。","note":"看 Russ Finch 怎么安排温室的高度、管道和气流。省下供暖开支的同时，他把成本挪到了哪些材料和前期施工上？","art":"orange","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["人生纪实"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=ZD_3_gsgsnk"},{"title":"[视频]【大国工匠】火箭“心脏”焊接人高凤林","channel":"央视网","url":"https://tv.cctv.com/2015/04/30/VIDE1430393219363642.shtml","year":2015,"seconds":402,"refs":[],"id":"rocket","cat":"技术与工程","kind":"人物短片","name":"焊一台火箭发动机，难在哪儿？","intro":"高凤林面对的是薄得经不起失手的金属。焊枪稍微多停一瞬，结果就变了。","note":"《大国工匠》用几分钟把「手艺好」拆成能观察的动作。看他怎样控制时间、温度和手上的稳定性，再想想自己工作里最难教给新人的那一步。","art":"spark","addedAt":"2026-12-19","source":"央视网","language":"中文","track":"历史精选","topics":["技术与工程"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=rocket"},{"title":"Jeff Bezos - Regret Minimization Framework","channel":"Micky Thompson","url":"https://www.youtube.com/watch?v=jwG_qR6XmDQ","year":2008,"seconds":159,"refs":[["2010-05","https://news.ycombinator.com/item?id=1324100"],["2013-09","https://news.ycombinator.com/item?id=6401943"],["2016-11","https://news.ycombinator.com/item?id=12941684"],["2018-04","https://news.ycombinator.com/item?id=16799306"],["2020-05","https://news.ycombinator.com/item?id=23102447"]],"people":5,"id":"jwG_qR6XmDQ","cat":"思考与选择","kind":"访谈片段","name":"贝索斯做决定前，先把自己想成八十岁","intro":"离开华尔街还是留下？他把眼前的奖金和几十年后的遗憾放到一起比较。","note":"这段回忆容易让人只看见创业成功的结局。把结局换成失败，再问一次，自己能否接受当年放弃的东西？","art":"time","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["思考与选择"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=jwG_qR6XmDQ"},{"title":"Quants | The Alchemists of Wall Street | VPRO documentary","channel":"vpro documentary","url":"https://www.youtube.com/watch?v=ed2FWNWwE3I","year":2010,"seconds":2869,"refs":[["2013-10","https://news.ycombinator.com/item?id=6628049"],["2021-01","https://news.ycombinator.com/item?id=25972963"]],"people":2,"id":"ed2FWNWwE3I","cat":"投资与商业","kind":"纪录片","name":"华尔街的炼金术士","intro":"把市场写成方程的人，如何看待模型走出实验室之后的后果？","note":"这部荷兰纪录片带着金融危机过后的追问。可以接着西蒙斯的访谈看，分清个人研究的成功与许多机构同时使用相似模型的风险。","art":"quant","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["投资与商业"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=ed2FWNWwE3I"},{"title":"Zipline - How Rwanda Built A Drone Delivery Service","channel":"Real Engineering","url":"https://www.youtube.com/watch?v=jEbRVNxL44c","year":2019,"seconds":706,"refs":[["2019-08","https://news.ycombinator.com/item?id=20622605"],["2019-09","https://news.ycombinator.com/item?id=21020998"],["2020-06","https://news.ycombinator.com/item?id=23448100"],["2021-08","https://news.ycombinator.com/item?id=28070186"],["2021-08","https://news.ycombinator.com/item?id=28071975"],["2021-08","https://news.ycombinator.com/item?id=28262943"],["2022-04","https://news.ycombinator.com/item?id=31147012"],["2023-09","https://news.ycombinator.com/item?id=37580990"],["2023-09","https://news.ycombinator.com/item?id=37581634"]],"people":9,"id":"jEbRVNxL44c","cat":"技术与工程","kind":"工程短片","name":"在卢旺达，血液怎样从天而降？","intro":"一架没有跑道可用的无人机，如何把急需的物资送到医院，还能回来再飞一次？","note":"把这条运输线按发射、投递、回收画出来。留意工程师把复杂度放在了出发地还是目的地，这会决定多接入一家医院要付出什么。","art":"plane","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["技术与工程"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=jEbRVNxL44c"},{"title":"[面对面]共和国功勋人物① 樊锦诗：心归处是敦煌","channel":"央视网","url":"https://tv.cctv.com/2022/10/01/VIDENFhcPgOzTrSOlduLTfKd221001.shtml","year":2022,"seconds":2394,"refs":[],"id":"cave","cat":"人生纪实","kind":"人物访谈","name":"樊锦诗，心归处是敦煌","intro":"1963 年，她从北大毕业来到敦煌。59 年后，在上海治完病，她又回去了。","note":"《面对面》这次采访有一个具体的时间点。一个已经可以交班的人，为什么还惦记着回到现场？听她怎样讲那件尚未完成的事。","art":"desert","addedAt":"2026-12-19","source":"央视网","language":"中文","track":"历史精选","topics":["人生纪实","人物访谈"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=cave"},{"title":"Inside the Mind of a Master Procrastinator | Tim Urban | TED","channel":"TED","url":"https://www.youtube.com/watch?v=arj7oStGLkU","year":2016,"seconds":844,"refs":[["2016-06","https://news.ycombinator.com/item?id=11930355"],["2017-09","https://news.ycombinator.com/item?id=15171383"],["2021-01","https://news.ycombinator.com/item?id=25831578"],["2022-01","https://news.ycombinator.com/item?id=29967713"],["2023-05","https://news.ycombinator.com/item?id=35952165"]],"people":5,"id":"arj7oStGLkU","cat":"思考与选择","kind":"演讲","name":"最容易被拖掉的事，没有截止日期","intro":"Tim Urban 把拖延画成一场闹剧。到最后，一张按周划分的人生表让笑话停了下来。","note":"先想一件一直有人催你做的事，再想一件永远没人催的事。两者哪件更可能在几年后，让你后悔一直没开始？","art":"calendar","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","alt":["B 站 · 中文版","https://www.bilibili.com/video/BV1M34y1D7ix/"],"topics":["思考与选择"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=arj7oStGLkU"},{"title":"Shenzhen: The Silicon Valley of Hardware (Full Documentary) | Future Cities | WIRED","channel":"WIRED Investigations","url":"https://www.youtube.com/watch?v=SGJ5cZnoodY","year":2016,"seconds":4071,"refs":[["2016-10","https://news.ycombinator.com/item?id=12767698"],["2017-01","https://news.ycombinator.com/item?id=13534113"],["2017-04","https://news.ycombinator.com/item?id=14061364"],["2017-08","https://news.ycombinator.com/item?id=14979334"],["2018-07","https://news.ycombinator.com/item?id=17539263"],["2018-12","https://news.ycombinator.com/item?id=18717594"],["2020-01","https://news.ycombinator.com/item?id=21987648"],["2022-09","https://news.ycombinator.com/item?id=32804101"]],"people":8,"id":"SGJ5cZnoodY","cat":"投资与商业","kind":"纪录片","name":"深圳，做出第一台样机有多快？","intro":"跟着 WIRED 走进当年的电子市场和工厂，看一张设计图怎样变成手里能用的东西。","note":"把它当作 2016 年的现场记录。留意最省时间的环节究竟是拿到零件、找到懂行的人，还是当天就能把错误改掉。","art":"city","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["投资与商业"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=SGJ5cZnoodY"},{"title":"Steve Jobs' 2005 Stanford Commencement Address","channel":"Stanford","url":"https://www.youtube.com/watch?v=UF8uR6Z6KLc","year":2008,"seconds":905,"refs":[["2009-04","https://news.ycombinator.com/item?id=547963"],["2011-04","https://news.ycombinator.com/item?id=2405299"],["2014-01","https://news.ycombinator.com/item?id=7084193"],["2015-12","https://news.ycombinator.com/item?id=10795132"],["2016-12","https://news.ycombinator.com/item?id=13207672"],["2022-06","https://news.ycombinator.com/item?id=31747754"],["2022-06","https://news.ycombinator.com/item?id=31886673"],["2022-09","https://news.ycombinator.com/item?id=32763811"],["2023-02","https://news.ycombinator.com/item?id=34802748"]],"people":9,"id":"UF8uR6Z6KLc","cat":"思考与选择","kind":"毕业演讲","name":"乔布斯回头看，那堂没用的书法课","intro":"退学、被自己创办的公司解雇、面对死亡。三个故事里，哪件事在发生时就看得出意义？","note":"2005 年斯坦福毕业典礼。听他怎么把过去的点连成线，再替那些最终没有连起来的尝试留个位置。","art":"type","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["思考与选择"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=UF8uR6Z6KLc"},{"title":"William Ackman: Everything You Need to Know About Finance and Investing in Under an Hour | Big Think","channel":"Big Think","url":"https://www.youtube.com/watch?v=WEDIj9JBTC8","year":2012,"seconds":2637,"refs":[["2015-08","https://news.ycombinator.com/item?id=10020780"],["2020-04","https://news.ycombinator.com/item?id=22867138"],["2020-07","https://news.ycombinator.com/item?id=23953443"]],"people":3,"id":"WEDIj9JBTC8","cat":"投资与商业","kind":"案例讲解","name":"从一家柠檬水摊读懂一门生意","intro":"租设备、买原料、卖饮料。账上赚到的钱，为什么未必能装进口袋？","note":"比尔·阿克曼用一个小生意解释财务报表。暂停在扩张之前，自己算一遍还要投进去多少钱。这里只取会计示例，片中市场背景属于当年。","art":"lemon","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["投资与商业"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=WEDIj9JBTC8"},{"title":"Life is easy. Why do we make it so hard? | Jon Jandai | TEDxDoiSuthep","channel":"TEDx Talks","url":"https://www.youtube.com/watch?v=21j_OCNLuYg","year":2011,"seconds":910,"refs":[["2015-04","https://news.ycombinator.com/item?id=9430184"],["2021-08","https://news.ycombinator.com/item?id=28256332"],["2025-02","https://news.ycombinator.com/item?id=42991359"]],"people":3,"id":"21j_OCNLuYg","cat":"思考与选择","kind":"亲历演讲","name":"离开曼谷后，他亲手盖起了房子","intro":"泰国农民 Jon Jandai 讲自己怎样重新安排食物、住房和每天的劳动。","note":"听他讲完轻松的一面，再把土地、时间、亲友协作写进成本。哪些改变可以借鉴，哪些只有在他的处境里才成立？","art":"house","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["思考与选择"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=21j_OCNLuYg"},{"title":"AlphaGo - The Movie | Full award-winning documentary","channel":"Google DeepMind","url":"https://www.youtube.com/watch?v=WXuK6gekU1Y","year":2020,"seconds":5428,"refs":[["2020-04","https://news.ycombinator.com/item?id=22754703"],["2020-08","https://news.ycombinator.com/item?id=24309201"],["2021-05","https://news.ycombinator.com/item?id=27346880"],["2022-01","https://news.ycombinator.com/item?id=30145235"],["2022-09","https://news.ycombinator.com/item?id=32804101"],["2023-11","https://news.ycombinator.com/item?id=38306577"],["2024-03","https://news.ycombinator.com/item?id=39760111"],["2025-04","https://news.ycombinator.com/item?id=43714245"],["2025-09","https://news.ycombinator.com/item?id=45401683"],["2025-11","https://news.ycombinator.com/item?id=46091254"]],"people":10,"id":"WXuK6gekU1Y","cat":"人生纪实","kind":"纪录长片","name":"李世石面对的那一步棋","intro":"2016 年的人机大战。跟着镜头看棋手和工程师怎样应对自己完全没料到的一手。","note":"适合留出一个完整的晚上。第二局第 37 手和第四局第 78 手之后，观察两边的人各用了多久才开始重新判断局面。","art":"go","addedAt":"2026-12-19","source":"YouTube","language":"英文","track":"历史精选","topics":["人生纪实"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=WXuK6gekU1Y"},{"id":"kaishan-2022","cat":"人生纪实","kind":"人物纪实","name":"守岛的人，什么时候能回家？","title":"《焦点访谈》20220403 缅怀·前行 不变的坚守","intro":"王仕花把两岁的女儿托给婆婆，辞去教师工作，上岛陪丈夫。夫妻俩守了 32 年。后来，岛上换成了三人一班。","note":"留意两处不太起眼的细节。过去夫妻俩靠接雨水过日子，后来岛上有了淡化设备，值班的人却仍会被风浪困住。把这份工作交给下一代，哪些难题能靠设备解决，哪些得靠有人来换班？","channel":"央视《焦点访谈》","source":"央视网","language":"中文","url":"https://tv.cctv.com/2022/04/03/VIDEZ8AVA7XRNID1gKf8wj73220403.shtml","year":2022,"seconds":909,"track":"历史精选","addedAt":"2026-12-20","extra":["央视节目文字稿","https://news.cctv.com/2022/04/04/ARTIh8Xd8cEoWpZwadGApp3O220404.shtml"],"refs":[],"art":"lighthouse","topics":["人生纪实"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=kaishan-2022"},{"id":"jbkSRLYSojo","cat":"思考与选择","kind":"数据可视化","name":"把中国这个气泡拆开，平均数藏住了什么？","title":"Hans Rosling’s 200 Countries, 200 Years, 4 Minutes · The Joy of Stats","intro":"汉斯·罗斯林让两百年的收入和寿命变化在空中跑了一遍。快结束时，他把代表中国的一个气泡拆成了许多个。","note":"看到上海和贵州分开时，回想一下，刚才那个全国平均值让你以为自己知道了什么？下次看到行业平均工资，也可以先问一句，按城市、岗位或工龄拆开，结论还一样吗？片中数据止于当年。","channel":"BBC","source":"YouTube","language":"英文","url":"https://www.youtube.com/watch?v=jbkSRLYSojo","year":2010,"seconds":288,"track":"历史精选","addedAt":"2026-12-20","extra":["英文逐字稿 · 找 Figure 4.27","https://socialsci.libretexts.org/Bookshelves/Sociology/Cultural_Sociology_and_Social_Problems/Changing_Society_%28Krouskop_Cushing_Puttman_and_Temple%29/zz%253A_Back_Matter/23%253A_Transcripts"],"refs":[],"art":"bubbles","topics":["思考与选择"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=jbkSRLYSojo"},{"id":"spUNpyF58BY","cat":"技术与工程","kind":"动画讲解","name":"把声音绕成一圈，怎么就听出了不同的音？","title":"But what is the Fourier Transform? A visual introduction.","intro":"把一条声波曲线像金属丝一样绕在圆上。绕得快一点或慢一点，图形的重心就会移动。这个小点能帮你找出混在一起的音。","note":"先只盯住代表重心的小点。改变绕圆的速度时，什么时候各圈正好互相抵消，什么时候会一起偏向一边？等你能猜到小点往哪儿跑，再回头看频谱上的尖峰。","channel":"3Blue1Brown","source":"YouTube","language":"英文","url":"https://www.youtube.com/watch?v=spUNpyF58BY","year":2018,"seconds":1182,"track":"历史精选","addedAt":"2026-12-20","extra":["3Blue1Brown 图文推导","https://www.3blue1brown.com/lessons/fourier-transforms/"],"refs":[],"art":"sound","alt":["B 站 · 官方双语","https://www.bilibili.com/video/BV1pW411J7s8/"],"topics":["技术与工程"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=spUNpyF58BY"},{"id":"xu-yuanchong-2021","cat":"人生纪实","kind":"人物访谈","name":"许渊冲翻译一句诗，为什么要把两个词倒过来？","title":"[面对面]许渊冲：百年译梦","intro":"面对硝烟和往脸上扑粉，英语里竟然能用同两个词来写。许渊冲讲起自己从报纸上借来的灵感，也讲别人为什么嫌他译得牵强。","note":"先试着翻译「不爱红装爱武装」，再听他把 face 和 powder 调换位置。英文读者得到了一组漂亮的双关，原诗里的颜色却淡了。如果只能保住一样，你会选哪样？","channel":"央视《面对面》","source":"央视网","language":"中文","url":"https://tv.cctv.com/2021/04/18/VIDEPWCzfohL3ssk5huqADQA210418.shtml","year":2021,"seconds":1226,"track":"历史精选","addedAt":"2026-12-21","extra":["央视新闻 · 许渊冲专访实录","https://m.news.cctv.com/2021/04/18/ARTIfQVMR8Tjo7BMRuGFqz42210418.shtml"],"refs":[],"art":"translator","topics":["人生纪实","人物访谈"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=xu-yuanchong-2021"},{"id":"tc4ROCJYbm0","cat":"技术与工程","kind":"技术纪实","name":"贝尔实验室怎样用五个小工具检查拼写？","title":"AT&T Archives: The UNIX Operating System","intro":"1982 年，布赖恩·克尼汉在终端前把英文句子拆成单词，转成小写，排序、去重，再跟词典比。程序跑通了，却把 Unix 也挑了出来。","note":"只有六分钟就看 04:56 到 10:52。每接上一个工具，先猜下一屏会剩下什么。等 Unix 被误报时，再想一想，你会改程序，还是改那份词典？","channel":"AT&T Tech Channel","source":"YouTube","language":"英文","url":"https://www.youtube.com/watch?v=tc4ROCJYbm0","year":2012,"seconds":1647,"track":"历史精选","addedAt":"2026-12-21","extra":["用今天的工具复现片中示例","https://github.com/watson/old-unix-spell-checker"],"refs":[],"art":"terminal","topics":["技术与工程"],"detailUrl":"https://steveqwang.github.io/rewatch/?film=tc4ROCJYbm0"}];
 // Original screen-print illustrations used offline, independent of platform images.
 function paint(canvas,kind){
  const hero=canvas.id==='land',W=hero?1520:640,H=hero?510:360;
@@ -76,7 +105,58 @@ function paint(canvas,kind){
   c.save();c.translate(x,y);c.scale(h/100,h/100);line([-8,0,-5,-18,2,-41,10,-22,15,0],ink,8)
   disc(1,-89,10,ink);poly([-11,-76,5,-84,14,-66,17,-39,-16,-40],col);line([7,-72,17,-52,27,-55],col,7);rect(-16,-72,20,27,ink);line([28,-62,23,2],ink,2);c.restore()
  }
- if(kind==='forest'){
+ if(kind==='lighthouse'){
+  gradient('#385e7c','#ffab69')
+  disc(411,145,89,cream)
+  for(let i=0;i<14;i++)rect(rnd()*600,45+rnd()*135,30+140*rnd(),2,'#fff1cc55')
+  rect(0,217,640,143,'#235063')
+  for(let i=0;i<170;i++){
+   const x=rnd()*640;rect(x,217+rnd()*143,rnd()*55,1+3*rnd(),Math.abs(x-390)<rnd()*80?'#ffbd80':'#58808a')
+  }
+  poly([0,315,105,242,174,231,229,197,313,209,391,274,463,297,520,360,0,360],ink)
+  poly([187,227,203,94,241,94,258,221],cream)
+  poly([197,142,247,142,250,173,193,173],red)
+  rect(196,68,53,36,ink);rect(205,78,34,21,gold);rect(188,102,69,7,ink)
+  poly([184,71,222,42,261,71],ink)
+  bird(480,54,20);bird(526,74,12);bird(442,78,14)
+ }else if(kind==='bubbles'){
+  gradient('#174567','#121c33')
+  for(let i=0;i<11;i++)line([82+45*i,46,82+45*i,300],'#ceddff38',1)
+  for(let j=0;j<6;j++)line([82,50+j*49,559,50+j*49],'#ceddff38',1)
+  line([81,36,81,298,566,298],cream,3)
+  for(let i=0;i<45;i++){
+   let x=105+395*rnd(),y=294-x*.4+(rnd()-.5)*110
+   disc(x,y,3+rnd()*12,['#81dbce','#f7c775','#eba5a7'][i%3])
+  }
+  disc(307,159,51,'#fa7158ed');disc(401,84,26,gold);disc(481,128,37,'#78cebb');disc(193,226,28,'#fdc668')
+ }else if(kind==='sound'){
+  gradient('#221948','#13334b')
+  for(let i=0;i<45;i++)line([i*15,0,i*15,360],'#cfc8ff20',1)
+  for(let i=0;i<4;i++){let p=[]
+   for(let x=0;x<640;x++)p.push(x,180+(39+13*i)*Math.sin(.03*x+i*.55)+35*Math.cos(x*.07))
+   line(p,['#705ecd','#a8a2ff','#6be5d2','#ffc96d'][i],5)}
+  for(let i=0;i<3;i++){let p=[];for(let t=0;t<6.3;t+=.02)p.push(320+(109+16*i)*Math.cos(t),180+(109+16*i)*Math.sin(t));line(p,'#ffffff70',2)}
+ }else if(kind==='translator'){
+  gradient('#a83e29','#592823')
+  disc(326,156,134,'#d77d3e')
+  for(let m of [1,-1]){
+   c.save();c.translate(320,180);c.scale(m,1)
+   poly([0,113,193,82,193,-76,0,-30],ink)
+   for(let j=0;j<4;j++)poly([0,102,180-j*3,71-j*10,180-j*3,-85-j*10,34,-69-j*9,0,-34-j*10],j===3?cream:'#c59a69')
+   c.restore()
+  }
+  label('译',232,198,84,ink,'serif');label('A',402,200,108,red)
+ }else if(kind==='terminal'){
+  gradient('#5f9391','#284449')
+  rect(131,290,377,28,ink);rect(149,31,342,261,'#ebe2bc');rect(159,39,322,242,'#cabe9c')
+  rect(174,55,292,186,'#0b2627')
+  for(let y=61;y<239;y+=5)rect(174,y,292,2,'#68e19516')
+  label('$ sort |',316,131,50,'#88e0a4','monospace');label('uniq',277,197,47,'#88e0a4','monospace')
+  rect(351,164,25,38,'#88e0a4')
+  rect(186,255,52,10,ink);disc(444,259,7,red)
+  poly([148,292,492,292,540,331,100,331],'#e0d6ad')
+  for(let j=0;j<3;j++)for(let i=0;i<16;i++)rect(156-j*6+i*21,296+j*11,17,8,'#786e60')
+ }else if(kind==='forest'){
   gradient('#517578','#ffd592')
   let f=c.createRadialGradient(W*.735,H*.32,5,W*.735,H*.32,W*.32)
   f.addColorStop(0,'#ffda8e');f.addColorStop(1,'#ffbc6c00');rect(0,0,W,H,f)
@@ -134,31 +214,236 @@ const bookmark=s=>'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="
 const key='rewatch.films.v1', byId=id=>films.find(f=>f.id===id),pad=n=>('0'+n).slice(-2),clock=s=>(s>=3600?Math.floor(s/3600)+':':'')+pad(Math.floor(s/60)%60)+':'+pad(s%60),plat=f=>f.source,stamp=x=>+x.slice(0,4)*12 + Number(x.slice(5)),span=f=>f.refs.length?stamp(f.refs.at(-1)[0])-stamp(f.refs[0][0]):-1;
 let records={},tab='all',cat='全部',selected=null,timer;
 function toast(t){let b=$('dialog').open?$('inside'):$('toast').parentNode;if($('dialog').open)b.append($('toast'));else document.body.append($('toast'));$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2400)}
-function validate(data){if(data?.version!==1||data.app!=='rewatch'||!data.records||typeof data.records!=='object'||Array.isArray(data.records))throw Error();for(const [id,r] of Object.entries(data.records)){if(!byId(id)||typeof r.saved!=='boolean'||typeof r.done!=='boolean'||!Number.isSafeInteger(r.ts)||typeof r.date!=='string'||(r.date&&!/^\d{4}-\d\d-\d\d$/.test(r.date)))throw Error()}return data.records}
+function validate(data){if(data?.version!==1||data.app!=='rewatch'||!data.records||typeof data.records!=='object'||Array.isArray(data.records))throw Error();for(const [id,r] of Object.entries(data.records)){if(!byId(id)||(r.position!=null&&(!Number.isSafeInteger(r.position)||r.position<0||r.position>byId(id).seconds))||(r.watchedAt!=null&&!Number.isSafeInteger(r.watchedAt))||typeof r.saved!=='boolean'||typeof r.done!=='boolean'||!Number.isSafeInteger(r.ts)||typeof r.date!=='string'||(r.date&&!/^\d{4}-\d\d-\d\d$/.test(r.date)))throw Error()}return data.records}
 try{if(localStorage.getItem(key))records=validate(JSON.parse(localStorage.getItem(key)))}catch{toast('记录读取失败，建议先导出备份')}
 const backup=()=>JSON.stringify({app:'rewatch',version:1,records},null,2);
 function persist(){try{localStorage.setItem(key,backup())}catch{toast('当前浏览器无法保存，请导出记录')}}
 function day(t=Date.now()){return new Date(t+28800000).toISOString().slice(0,10)}
 function insidePeriod(f,t,now=day()){
+ if(t==='watching')return partial(f)
  if(t==='today')return f.addedAt===now
  if(t==='week'){const gap=(Date.parse(now)-Date.parse(f.addedAt))/86400000;return gap>=0&&gap<7}
  return t==='all'||records[f.id]?.[t]
 }
-function toggle(id,what){let r=records[id]??={saved:false,done:false,date:''};r[what]=!r[what];r.ts=Date.now();if(what==='done'){r.date=r.done?day():'';if(r.done)r.saved=false}persist();render();if(selected)detail(id)}
+// Positions are seconds in the primary edition. Never estimate from time spent away.
+const pos=f=>records[f.id]?.done?f.seconds:(records[f.id]?.position||0)
+const partial=f=>pos(f)>0&&pos(f)<f.seconds
+const ytId=f=>{
+ try{
+  const url=new URL(f.url),id=url.searchParams.get('v')
+  return /^(www\.)?youtube\.com$/.test(url.hostname)&&/^[\w-]{11}$/.test(id)?id:null
+ }catch{return null}
+}
+function deepLink(f,alternate=false){
+ const u=new URL(alternate?f.alt[1]:f.url)
+ if(partial(f)){
+  if(u.hostname.endsWith('bilibili.com'))u.searchParams.set('t',pos(f))
+  else if(ytId(f))u.searchParams.set('t',pos(f)+'s')
+ }
+ return u.href
+}
+function bar(f){
+ const n=pos(f)
+ if(!n)return ''
+ const percent=n===f.seconds?100:Math.min(99,Math.max(1,Math.round(n*100/f.seconds)))
+ return '<span class="track" role="progressbar" aria-label="观看进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+percent+'"><span style="width:'+percent+'%"></span></span>'
+}
+function badge(f){
+ if(records[f.id]?.done)return '<span class="watched">✓ 已看完</span>'
+ return partial(f)?'<span class="watched at">看到 '+clock(pos(f))+'</span>':''
+}
+function refreshTime(f){
+ if(selected!==f.id||!$('scrub'))return
+ const n=pos(f),done=!!records[f.id]?.done
+ $('scrub').value=n
+ showMarker(f,n)
+ $('finished').textContent=done?'✓ 已看完 · 撤销':'看完了'
+ $('erase').hidden=!n
+ for(let a of $('inside').querySelectorAll('[data-remote]'))a.href=deepLink(f,a.dataset.remote==='alt')
+ const start=$('inside').querySelector('[data-play]')
+ if(start)start.innerHTML=play+(partial(f)?'继续播放':done?'重新播放':'站内播放')
+}
+function showMarker(f,n){
+ $('scrub').style.setProperty('--played',n*100/f.seconds+'%')
+ $('marker').textContent=clock(n)+' / '+clock(f.seconds)
+ $('scrub').setAttribute('aria-valuetext',clock(n))
+}
+function record(f,at,live=false){
+ if(!Number.isFinite(at))return
+ const n=Math.floor(Math.min(f.seconds,Math.max(at,0)))
+ if(n===pos(f))return
+ const r=records[f.id]??={saved:false}
+ r.ts=Date.now();r.watchedAt=r.ts
+ r.done=n===f.seconds;r.position=n;r.date=r.done?day():''
+ if(r.done)r.saved=false
+ persist()
+ refreshTime(f)
+ if(!live)render()
+ else{
+  const el=document.querySelector('.card[data-film="'+f.id+'"] .visual')|| (f===films[0]?$('feature'):null)
+  if(el){el.querySelectorAll('.track,.watched').forEach(node=>node.remove());el.insertAdjacentHTML('beforeend',bar(f)+badge(f))}
+ }
+}
+function progressPanel(f){
+ return '<section class="progressBox"><div class="row"><label for="scrub">观看进度</label><output id="marker" for="scrub"></output></div>'+
+ '<input id="scrub" type="range" min="0" max="'+f.seconds+'" step="1" value="'+pos(f)+'" aria-label="调整观看进度">'+
+ '<div class="row"><button id="erase">清除进度</button><button class="btn" id="finished" data-done="'+f.id+'">看完了</button></div></section>'
+}
+function hookProgress(f){
+ refreshTime(f)
+ const range=$('scrub')
+ range.oninput=()=>{if(session)session.scrubbing=true;showMarker(f,+range.value)}
+ range.onchange=()=>{
+  const n=+range.value
+  if(session&&!session.ready)stopPlayer(false)
+  if(session?.ready){
+   if(n===f.seconds)stopPlayer(false)
+   else{
+    session.scrubbing=false
+    session.seeking=n
+    session.seekUntil=Date.now()+5000
+    session.player.seekTo(n,true)
+   }
+  }
+  record(f,n)
+ }
+ range.onpointercancel=()=>{if(session)session.scrubbing=false;refreshTime(f)}
+ $('erase').onclick=()=>{stopPlayer(false);record(f,0)}
+}
+let session=null,apiPromise=null
+function loadAPI(){
+ if(window.YT?.Player)return Promise.resolve(window.YT)
+ if(apiPromise)return apiPromise
+ apiPromise=new Promise((resolve,reject)=>{
+  const s=document.createElement('script')
+  let timer
+  function fail(){clearTimeout(timer);s.remove();apiPromise=null;reject(Error('unavailable'))}
+  window.onYouTubeIframeAPIReady=()=>{clearTimeout(timer);resolve(window.YT)}
+  s.onerror=fail;s.src='https://www.youtube.com/iframe_api'
+  timer=setTimeout(fail,9000)
+  document.head.append(s)
+ })
+ return apiPromise
+}
+function sample(s){
+ if(!s||session!==s||!s.ready||!s.started||s.scrubbing||s.ended)return
+ const t=s.player.getCurrentTime()
+ if(!Number.isFinite(t)||t<0)return
+ if(s.seeking!==null){
+  if(Math.abs(s.seeking-t)>4&&Date.now()<s.seekUntil)return
+  s.seeking=null
+ }
+ if(t>=1)record(s.f,Math.min(s.f.seconds-1,t),true)
+}
+function stopPlayer(save=true){
+ const s=session
+ if(!s)return
+ if(save)sample(s)
+ session=null
+ clearInterval(s.timer);clearTimeout(s.timeout)
+ try{s.player?.destroy()}catch{}
+ $('screen')?.replaceChildren()
+ if($('screen'))$('screen').hidden=true
+ if($('msg'))$('msg').textContent='可拖动进度条手动记录。'
+ const button=$('inside').querySelector('[data-play]')
+ if(button)button.hidden=false
+}
+async function watch(f){
+ if(!ytId(f))return
+ if(!$('dialog').open||selected!==f.id)detail(f.id)
+ if(session)return
+ const s=session={f,started:false,ready:false,ended:false,scrubbing:false,seeking:null}
+ const screen=$('screen'),msg=$('msg'),button=$('inside').querySelector('[data-play]')
+ const remote=$('inside').querySelector('[data-remote=main]')
+ remote.classList.remove('primary');button.classList.add('primary')
+ button.hidden=true
+ screen.hidden=false
+ screen.textContent='正在加载 YouTube 播放器…'
+ $('dialog').scrollTop=0
+ function error(){
+  if(session!==s)return
+  stopPlayer(false)
+  remote.classList.add('primary');button.classList.remove('primary')
+  msg.textContent='暂时无法站内播放。点 YouTube ↗ 看原片，回来后可手动记录。'
+ }
+ try{
+  const api=await loadAPI()
+  if(session!==s)return
+  const frame=document.createElement('iframe')
+  frame.title=f.name;frame.allowFullscreen=true;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
+  frame.referrerPolicy='strict-origin-when-cross-origin'
+  const opts=new URLSearchParams({enablejsapi:1,playsinline:1,autoplay:1,start:partial(f)?pos(f):0})
+  if(location.protocol.startsWith('http'))opts.set('origin',location.origin)
+  frame.src='https://www.youtube-nocookie.com/embed/'+ytId(f)+'?'+opts
+  screen.replaceChildren(frame)
+  s.timeout=setTimeout(error,15000)
+  s.player=new api.Player(frame,{events:{
+   onReady(e){
+    if(session!==s)return
+    clearTimeout(s.timeout);s.ready=true
+    msg.textContent='在这里播放自动保存。跳转外部应用后请手动记录。'
+    s.timer=setInterval(()=>sample(s),1000)
+   },
+   onStateChange(e){
+    if(session!==s||!s.ready)return
+    if(e.data===1){s.started=true;s.ended=false;sample(s)}
+    if(e.data===2)sample(s)
+    if(e.data===0&&s.started&&!s.scrubbing){s.ended=true;record(f,f.seconds)}
+   },
+   onError:error
+  }})
+ }catch{error()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sample(session)})
+window.addEventListener('pagehide',()=>sample(session))
+
+function toggle(id,what){
+ const f=byId(id)
+ if(what==='done'){
+  stopPlayer(false)
+  record(f,records[id]?.done?0:f.seconds)
+  return
+ }
+ const r=records[id]??={saved:false,done:false,date:'',position:0}
+ r.saved=!r.saved;r.ts=Date.now()
+ persist();render()
+ if(selected===id)$('inside').querySelector('[data-save]').outerHTML=action(f)
+}
 const isSaved=f=>records[f.id]?.saved, action=f=>'<button class="btn '+(isSaved(f)?'on':'')+'" data-save="'+f.id+'">'+bookmark(isSaved(f))+(isSaved(f)?'已加入':'稍后看')+'</button>';
-const altLink=f=>f.alt?'<a class="btn" '+newtab+' href="'+esc(f.alt[1])+'">'+esc(f.alt[0])+' ↗</a>':'';
-function link(f,brief=false){return '<a class="btn primary" href="'+esc(f.url)+'" '+newtab+'>'+play+(brief?'看原片 ↗':'去'+(' '+esc(f.source)+' ')+'看')+'</a>'}
+const altLink=f=>f.alt?'<a class="btn" data-remote="alt" '+newtab+' href="'+esc(deepLink(f,true))+'">'+esc(f.alt[0])+' ↗</a>':'';
+function playButton(f){
+ return '<button class="btn primary" data-play="'+f.id+'">'+play+(partial(f)?'继续播放':pos(f)?'重新播放':'站内播放')+'</button>'
+}
+function link(f){
+ return '<a class="btn '+(ytId(f)?'external':'primary')+'" data-remote="main" href="'+esc(deepLink(f))+'" '+newtab+'>'+esc(f.source)+' ↗</a>'
+}
 function evidence(f){return f.refs.length?f.refs[0][0].slice(0,4)+'–'+f.refs.at(-1)[0].slice(0,4)+' · '+f.people+' 个账号提及':'编辑选入 · '+esc(f.source)+''}
-const cache=new Map();
+// Cache encoded artwork, never a DOM node: several films can share one motif.
+const cache=new Map()
 function draw(el,f){
- let canvas=cache.get(f.art)
- if(!canvas){canvas=document.createElement('canvas');paint(canvas,f.art);cache.set(f.art,canvas)}
- el.prepend(canvas)
+ const bg=document.createElement('span')
+ bg.className='covertext';bg.textContent=f.kind;bg.setAttribute('aria-hidden','true')
+ el.prepend(bg)
+ if(!cache.has(f.art)){
+  const canvas=document.createElement('canvas')
+  try{
+   paint(canvas,f.art)
+   const url=canvas.toDataURL('image/jpeg',.93)
+   if(url.length>100)cache.set(f.art,url)
+  }catch{ /* Keep the CSS cover if canvas is unavailable. */ }
+  finally{canvas.width=canvas.height=0}
+ }
+ if(cache.has(f.art)){
+  const img=new Image()
+  img.alt='';img.setAttribute('aria-hidden','true')
+  img.onerror=()=>img.remove()
+  img.src=cache.get(f.art);el.prepend(img)
+ }
 }
 function card(f){
- const r=records[f.id]||{},a=document.createElement('article');a.className='card';
+ const r=records[f.id]||{},a=document.createElement('article');a.className='card';a.dataset.film=f.id;
  const title=esc(f.name),save=isSaved(f);
- a.innerHTML='<a class="visual" href="'+esc(f.url)+'" '+newtab+' aria-label="播放 '+title+'"><span class="badge">'+play+' '+plat(f)+'</span><span class="duration">'+clock(f.seconds)+'</span>'+(r.done?'<span class="watched">已看完</span>':'')+'</a><button class="save '+(save?'on':'')+'" data-save="'+f.id+'" aria-pressed="'+!!save+'" aria-label="'+(save?'取消稍后看':'稍后看')+' '+title+'">'+bookmark(save)+'</button><div class="meta"><b>'+esc(f.kind)+'</b><span class="year">'+f.year+'</span>'+(f.alt?'<a class="on tag" href="'+esc(f.alt[1])+'" '+newtab+'>B 站'+(f.id==='PHe0bXAIuk0'?'':' · 可能需验证')+' ↗</a>':'')+'<span class="added">'+f.addedAt.slice(5)+' 入馆</span>'+(r.done?'<span>'+r.date+'</span>':'')+'</div><h3><button style="text-align:left" data-id="'+f.id+'">'+title+'</button></h3><p>'+esc(f.intro)+'</p><button class="evidence" data-id="'+f.id+'">'+evidence(f)+' &nbsp; ›</button>';
+ a.innerHTML='<a class="visual" data-open="'+f.id+'" href="'+esc(deepLink(f))+'" '+newtab+' aria-label="播放 '+title+'"><span class="badge">'+play+' '+plat(f)+'</span><span class="duration">'+clock(f.seconds)+'</span>'+badge(f)+bar(f)+'</a><button class="save '+(save?'on':'')+'" data-save="'+f.id+'" aria-pressed="'+!!save+'" aria-label="'+(save?'取消稍后看':'稍后看')+' '+title+'">'+bookmark(save)+'</button><div class="meta"><b>'+esc(f.kind)+'</b><span class="year">'+f.year+'</span>'+(f.alt?'<a class="on tag" data-external="'+f.id+'" href="'+esc(deepLink(f,true))+'" '+newtab+'>B 站'+(f.id==='PHe0bXAIuk0'?'':' · 可能需验证')+' ↗</a>':'')+'<span class="added">'+f.addedAt.slice(5)+' 入馆</span>'+(r.done?'<span>'+r.date+'</span>':'')+'</div><h3><button style="text-align:left" data-id="'+f.id+'">'+title+'</button></h3><p>'+esc(f.intro)+'</p><button class="evidence" data-id="'+f.id+'">'+evidence(f)+' &nbsp; ›</button>';
  draw(a.firstChild,f)
  return a
 }
@@ -166,21 +451,24 @@ function reset(t='all'){tab=t;cat='全部';$('q').value='';for(let id of ['lengt
 function render(){
  let f=films[0],q=$('q').value.toLowerCase().trim(),s=$('source').value,n=+$('length').value,sort=$('order').value
  $('feature').hidden=!!(tab!=='all'||q||cat!=='全部'||s||n||sort||$('proof').checked);
- $('copy').innerHTML='<div class="eyebrow">馆藏推荐　/　YouTube　'+clock(f.seconds)+'</div><h1>'+esc(f.name)+'</h1><p>'+esc(f.intro)+'</p><div class="actions">'+link(f,true)+action(f)+'<button class="plain" data-id="'+f.id+'">选片理由 ›</button></div>';
+ $('copy').innerHTML='<div class="eyebrow">馆藏推荐　/　YouTube　'+clock(f.seconds)+'</div><h1>'+esc(f.name)+'</h1><p>'+esc(f.intro)+'</p><div class="actions">'+playButton(f)+action(f)+'<button class="plain" data-id="'+f.id+'">选片理由 ›</button></div>';
+ $('feature').querySelectorAll('.track,.watched').forEach(n=>n.remove())
+ $('feature').insertAdjacentHTML('beforeend',bar(f)+badge(f))
  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab))
- $('heading').textContent=q?'搜索结果':{today:'今日入馆',week:'最近 7 天',all:'永久馆藏',saved:'稍后看',done:'已看完'}[tab]
+ $('heading').textContent=q?'搜索结果':{today:'今日入馆',week:'最近 7 天',all:'永久馆藏',watching:'继续看',saved:'稍后看',done:'已看完'}[tab]
  const now=day()
  $('period').textContent=tab==='today'||tab==='week'?(tab==='week'?day(Date.parse(now)-6*86400000)+' 至 ':'')+now+'　按北京时间入馆日期筛选':''
  let categories=['全部','人生纪实','人物访谈','技术与工程','投资与商业','思考与选择']
  $('topics').innerHTML=categories.map(c=>'<button class="pill" data-cat="'+c+'" aria-pressed="'+(c===cat)+'">'+c+'</button>').join('')
  let a=films.filter(f=>insidePeriod(f,tab,now)&&(!q||[f.name,f.title,f.channel,f.intro,f.note,f.cat,f.kind,plat(f)].join(' ').toLowerCase().includes(q))&&(cat==='全部'||f.topics.includes(cat))&&(!n||(n<0?f.seconds>3600:f.seconds<=n*60))&&(!s||plat(f)===s||s==='cn'&&(f.language==='中文'||f.alt)||s==='B 站'&&f.alt)&&(!$('proof').checked||f.refs.length))
  if(sort)a.sort((x,y)=>sort==='old'?x.year-y.year:sort==='short'?x.seconds-y.seconds:span(y)-span(x))
+ else if(tab==='watching')a.sort((x,y)=>(records[y.id].watchedAt||records[y.id].ts)-(records[x.id].watchedAt||records[x.id].ts))
  else if(['saved','done'].includes(tab))a.sort((x,y)=>records[y.id].ts-records[x.id].ts)
  else a.sort((x,y)=>y.addedAt.localeCompare(x.addedAt))
  $('count').textContent=a.length+' 部'
  if(!$('feature').hidden)a=a.filter(x=>x.id!==f.id)
  $('grid').replaceChildren(...a.map(card));$('empty').hidden=!!a.length
- $('empty').innerHTML='<p>'+(['today','week'].includes(tab)&&!films.some(f=>insidePeriod(f,tab,now))?(tab==='today'?'今天还没有新片入馆。':'最近七天暂无新片入馆。'):tab==='saved'?'点封面右上角的书签，把想看的片留在这里。':tab==='done'?'点片名打开详情，手动标记「看完了」。':'没有符合当前条件的影片。')+'</p><button class="btn" data-tab="all">返回全部影片</button>'
+ $('empty').innerHTML='<p>'+(['today','week'].includes(tab)&&!films.some(f=>insidePeriod(f,tab,now))?(tab==='today'?'今天还没有新片入馆。':'最近七天暂无新片入馆。'):tab==='watching'?'还没有符合条件的续看记录。站内播放会自动保存进度，外部观看可点片名手动记录。':tab==='saved'?'点封面右上角的书签，把想看的片留在这里。':tab==='done'?'点片名打开详情，手动标记「看完了」。':'没有符合当前条件的影片。')+'</p><button class="btn" data-tab="all">返回全部影片</button>'
 }
 function openBox(html){document.body.append($('toast'));$('inside').innerHTML=html;if(!$('dialog').open)$('dialog').showModal();$('dialog').scrollTop=0}
 function detail(id){
@@ -188,11 +476,23 @@ function detail(id){
  let notice=['AF8d72mA41M','arj7oStGLkU'].includes(f.id)?'<small>本机检查时，B 站要求完成验证码，未验证播放。</small>':''
  if(id==='3VZSJKbzyMc')notice+='<small><a href="https://www.happenfilms.com/films/fools-and-dreamers" '+newtab+'>制片方 Happen Films 的原片介绍 ↗</a></small>'
  let why=f.refs.length?'<p>'+f.refs[0][0]+' 至 '+f.refs.at(-1)[0]+'，Hacker News 有 '+f.people+' 个不同账号的评论被 HackerTube 标为推荐。点日期可核对语境。</p><div class="refs">'+f.refs.map(([m,u])=>'<a '+newtab+' href="'+esc(u)+'">'+m+' ↗</a>').join('')+'</div>':'<p>编辑选入。尚无可比的跨年推荐统计。</p>'+(f.extra?'<small>延伸阅读　<a '+newtab+' href="'+f.extra[1]+'">'+esc(f.extra[0])+' ↗</a></small>':'')
- openBox('<div class="meta"><b>'+f.kind+'</b> · '+clock(f.seconds)+' · '+f.year+' 上线 · '+f.addedAt+' 入馆 · '+f.track+'</div><h2>'+esc(f.name)+'</h2><small>'+esc(f.channel)+'　/　'+esc(f.title)+'</small><p>'+esc(f.intro)+'</p><div class="actions">'+link(f)+altLink(f)+action(f)+'<button class="btn" data-done="'+id+'">'+(r.done?'✓ 已看完 · 撤销':'看完了')+'</button></div>'+notice+'<h3>留意这一点</h3><p>'+esc(f.note)+'</p><h3>选片依据</h3>'+why)
+ openBox('<div class="meta"><b>'+f.kind+'</b> · '+clock(f.seconds)+' · '+f.year+' 上线 · '+f.addedAt+' 入馆 · '+f.track+'</div><h2>'+esc(f.name)+'</h2><small>'+esc(f.channel)+'　/　'+esc(f.title)+'</small><div id="screen" hidden></div><div class="actions">'+(ytId(f)?playButton(f):'')+link(f)+altLink(f)+action(f)+'</div>'+progressPanel(f)+'<div id="msg">'+(ytId(f)?'站内播放自动保存进度。外部观看后，可拖动滑杆记录。':'在原站观看后，拖动滑杆记录时间，或点「看完了」。')+'</div>'+notice+'<p>'+esc(f.intro)+'</p><h3>留意这一点</h3><p>'+esc(f.note)+'</p><h3>选片依据</h3>'+why)
+ hookProgress(f)
 }
-function about(){selected=null;openBox('<div class="eyebrow">重看　/　选片说明</div><h2>几年以后，还值得看吗？</h2><p>每部片都能独立看完，也都留下一个今天仍值得问的问题。优先人物亲历、现场纪实和能看见过程的解释。整套课程、音乐、泛娱乐和行情预测不入选。播放量和你的观看记录不参与排名。</p><h3>两种选入方式</h3><p>跨年记录取自 <a '+newtab+' href="https://hackertube.org/">HackerTube</a> 2026 年 10 月的快照。只计标成推荐或强推荐的评论，同账号同月去重，至少两个账号，首末相隔至少 12 个月。标注可能把引用当作推荐，账号也不等于独立的人。点片名可以查原评论。</p><p>当天新作与历史作品分开搜集。新作先进入观察，历史片结合内容和长期口碑复核。片龄、回顾文章和跨年推荐分开处理。筛选「只看有跨年记录的片」可隐藏这部分。</p><h3>怎样使用</h3><p>插画是本站绘制的封面。点封面去原站，点片名看导读、其他版本和出处。年份和时长按主入口，其他版本可能有剪辑差异。影片播放取决于平台、网络和地区。</p><p>「稍后看」和「已看完」只存在本浏览器。更换浏览器或文件位置前，请在页底导出记录。导入时同片保留最近的操作。</p><small>推荐数据来自 HackerTube 和 <a '+newtab+' href="https://huggingface.co/datasets/open-index/hacker-news">open-index/hacker-news</a>，依 <a '+newtab+' href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a> 使用。评论来自 Hacker News，归原作者所有。视频归各自创作者所有。本站仅提供索引与原创导读。</small>')}
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.tab)reset(d.tab);if(d.cat){cat=d.cat;render();}if(d.save)toggle(d.save,'saved');if(d.done)toggle(d.done,'done');if(d.id)detail(d.id)})
-$('dialog').onclose=()=>{selected=null;document.body.append($('toast'))}
+function about(){selected=null;openBox('<div class="eyebrow">重看　/　选片说明</div><h2>几年以后，还值得看吗？</h2><p>每部片都能独立看完，也都留下一个今天仍值得问的问题。优先人物亲历、现场纪实和能看见过程的解释。整套课程、音乐、泛娱乐和行情预测不入选。播放量和你的观看记录不参与排名。</p><h3>两种选入方式</h3><p>跨年记录取自 <a '+newtab+' href="https://hackertube.org/">HackerTube</a> 2026 年 10 月的快照。只计标成推荐或强推荐的评论，同账号同月去重，至少两个账号，首末相隔至少 12 个月。标注可能把引用当作推荐，账号也不等于独立的人。点片名可以查原评论。</p><p>当天新作与历史作品分开搜集。新作先进入观察，历史片结合内容和长期口碑复核。片龄、回顾文章和跨年推荐分开处理。筛选「只看有跨年记录的片」可隐藏这部分。</p><h3>怎样使用</h3><p>插画是本站绘制的封面。点 YouTube 封面在站内播放，可自动续看。点片名看导读、原站入口和进度。前往央视网或外部 App 后，返回这里拖动滑杆记录时间。年份和时长按主入口，其他版本可能有剪辑差异。影片播放取决于平台、网络和地区。</p><p>进度、稍后看和已看完只存在本浏览器。更换浏览器或文件位置前，请在页底导出记录。导入时同片保留最近的操作。</p><small>推荐数据来自 HackerTube 和 <a '+newtab+' href="https://huggingface.co/datasets/open-index/hacker-news">open-index/hacker-news</a>，依 <a '+newtab+' href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a> 使用。评论来自 Hacker News，归原作者所有。视频归各自创作者所有。本站仅提供索引与原创导读。</small>')}
+document.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+ const anchor=e.target.closest('[data-open],[data-external]')
+ if(anchor){
+  const id=anchor.dataset.open||anchor.dataset.external
+  if(anchor.dataset.open&&ytId(byId(id))){e.preventDefault();watch(byId(id))}
+  else detail(id)
+  return
+ }
+ let b=e.target.closest('button');if(!b)return;let d=b.dataset;
+ if(d.play)watch(byId(d.play))
+ if(d.tab)reset(d.tab);if(d.cat){cat=d.cat;render();}if(d.save)toggle(d.save,'saved');if(d.done)toggle(d.done,'done');if(d.id)detail(d.id)})
+$('dialog').onclose=()=>{stopPlayer();selected=null;render();document.body.append($('toast'))}
 document.querySelector('.close').onclick=()=>$('dialog').close()
 $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
 $('q').oninput=render;for(let id of ['length','source','order','proof'])$(id).onchange=render
@@ -202,10 +502,16 @@ $('import').onclick=()=>$('file').click();$('file').onchange=async e=>{let file=
 for(let source of new Set(films.map(f=>f.source)))if(!Array.from($('source').options).some(o=>o.value===source))$('source').add(new Option(source,source))
 paint($('land'),'forest')
 const params=new URLSearchParams(location.search),start=params.get('period')
-if(['today','week','all'].includes(start))tab=start
+if(['today','week','all','watching','saved','done'].includes(start))tab=start
 render()
 if(byId(params.get('film')))detail(params.get('film'))
 let shownDay=day()
+window.addEventListener('storage',e=>{
+ if(e.key!==key||!e.newValue)return
+ try{records=validate(JSON.parse(e.newValue))}catch{return}
+ render()
+ if(selected&&!session)refreshTime(byId(selected))
+})
 function rollover(){if(day()!==shownDay){shownDay=day();render()}}
 setInterval(rollover,30000);document.addEventListener('visibilitychange',rollover)
 </script>
