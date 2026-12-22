@@ -2,9 +2,56 @@
   "version": 1,
   "home": "https://steveqwang.github.io/rewatch/",
   "timezone": "Asia/Shanghai",
-  "lastAdded": "2026-12-22",
-  "count": 28,
+  "lastAdded": "2026-12-23",
+  "count": 30,
   "items": [
+    {
+      "id": "hUhisi2FBuw",
+      "cat": "技术与工程",
+      "kind": "工程拆解",
+      "name": "拉开易拉罐的一瞬间，支点换到了哪里？",
+      "title": "The Ingenious Design of the Aluminum Beverage Can",
+      "intro": "拿起一罐汽水，先别急着开。比尔·哈马克把镜头移到罐盖下方。你只抬了一次手指，那片小小的铝片却先后用了两种杠杆。",
+      "note": "只看一分钟，就从 09:16 开始。先盯着固定拉环的铆钉，猜它会不会动。听到泄气声后，再看拉环绕着哪里转。前面还有个好问题，为什么罐口要分好多次才能收窄？",
+      "channel": "engineerguy",
+      "source": "YouTube",
+      "language": "英文",
+      "url": "https://www.youtube.com/watch?v=hUhisi2FBuw",
+      "year": 2015,
+      "seconds": 699,
+      "track": "历史精选",
+      "addedAt": "2026-12-23",
+      "topics": [
+        "技术与工程"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=hUhisi2FBuw",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
+    {
+      "id": "ye-jiaying-2018",
+      "cat": "人生纪实",
+      "kind": "人物访谈",
+      "name": "父亲的来信里，仍写着母亲的名字",
+      "title": "[面对面]叶嘉莹：诗词慰平生",
+      "intro": "母亲已经去世，远方的父亲还不知情，信里照旧问候她。叶嘉莹把这个细节写进诗里。许多年后，董倩问起她怎样度过那段日子。",
+      "note": "叶嘉莹说，写下来能让悲痛消退些，也能替自己留下纪念。再听她讲婚姻，她借王安石笔下一片砸伤人的瓦，解释自己为什么选择谅解。你能理解那片瓦，又会怎样看待被砸伤的人？",
+      "channel": "央视《面对面》",
+      "source": "央视网",
+      "language": "中文",
+      "url": "https://tv.cctv.com/2018/07/15/VIDE7ragF1gbzREv5692YfvQ180715.shtml",
+      "year": 2018,
+      "seconds": 1346,
+      "track": "历史精选",
+      "addedAt": "2026-12-23",
+      "topics": [
+        "人生纪实",
+        "人物访谈"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=ye-jiaying-2018",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
     {
       "id": "e9vYrIBDglg",
       "cat": "人生纪实",
