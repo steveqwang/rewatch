@@ -2,9 +2,56 @@
   "version": 1,
   "home": "https://steveqwang.github.io/rewatch/",
   "timezone": "Asia/Shanghai",
-  "lastAdded": "2026-12-25",
-  "count": 36,
+  "lastAdded": "2026-12-26",
+  "count": 38,
   "items": [
+    {
+      "id": "lu-hong-2020",
+      "cat": "投资与商业",
+      "kind": "人物访谈",
+      "name": "顾客想买相册，陆鸿就该自己开厂吗？",
+      "title": "[面对面]陆鸿：“阿甘”厂长",
+      "intro": "找陆鸿冲印照片的顾客，常常还想买一本配套的相册。他找来一种能像手风琴一样展开的相册，先转手卖，后来决定自己做。按陆鸿的说法，那次合伙做相册，他赔了几十万元。",
+      "note": "听到买压痕机的建议时，先停一下。顾客愿意掏钱买相册，这件事他已经试过了。要知道自己做划不划算，他还得试什么？再留意他从家庭作坊重新起步时，妻子和岳母各拿出了什么。",
+      "channel": "央视《面对面》",
+      "source": "央视网",
+      "language": "中文",
+      "url": "https://tv.cctv.com/2020/12/13/VIDEt3SU48p23FW0P0zQhe1y201213.shtml",
+      "year": 2020,
+      "seconds": 1387,
+      "track": "历史精选",
+      "addedAt": "2026-12-26",
+      "topics": [
+        "投资与商业",
+        "人物访谈"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=lu-hong-2020",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
+    {
+      "id": "SYHz93HXJFQ",
+      "cat": "思考与选择",
+      "kind": "城市交通短片",
+      "name": "一条自行车道挤满了人，骑车的人就变多了吗？",
+      "title": "How did the Dutch get their cycle paths?",
+      "intro": "1929 年，乌得勒支街头满是自行车。到 1968 年，市中心的路面成了汽车的天下。作者在 2011 年拍过一版荷兰自行车道的历史，十年后重拍时改了主意。他不再相信，只要修好车道，人们自然就会来骑车。",
+      "note": "一条好骑的新路，可能只是把隔壁街的骑车人吸引了过来。看海牙和代尔夫特的尝试时，想想从你家到商店的整段路。哪怕只剩一个路口让你不敢骑过去，你还会选自行车吗？",
+      "channel": "BicycleDutch",
+      "source": "YouTube",
+      "language": "英文",
+      "url": "https://www.youtube.com/watch?v=SYHz93HXJFQ",
+      "year": 2021,
+      "seconds": 395,
+      "track": "历史精选",
+      "addedAt": "2026-12-26",
+      "topics": [
+        "思考与选择"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=SYHz93HXJFQ",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
     {
       "id": "Ki_Af_o9Q9s",
       "cat": "技术与工程",
