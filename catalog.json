@@ -2,9 +2,56 @@
   "version": 1,
   "home": "https://steveqwang.github.io/rewatch/",
   "timezone": "Asia/Shanghai",
-  "lastAdded": "2026-12-26",
-  "count": 38,
+  "lastAdded": "2026-12-27",
+  "count": 40,
   "items": [
+    {
+      "id": "ted-aunos-2026",
+      "cat": "人生纪实",
+      "kind": "现场演讲",
+      "name": "花了几个月把婴儿车接上轮椅，为什么还是出不了门？",
+      "title": "What we can learn from parents with disabilities",
+      "intro": "车祸前，玛乔丽·奥诺斯一直在研究残障父母怎样养育孩子。轮到自己坐上轮椅，她和康复团队花了几个月，终于能把婴儿车固定在轮椅上。这时儿子已经长大了不少，两个人的重量加起来，她推不动了。",
+      "note": "到 07:09，先听她怎样向康复团队提要求。到 08:31，再听她换一种说法。假如从一开始就问「怎样才能独自带儿子出门」，已经会走路的孩子能帮上什么忙？",
+      "channel": "Marjorie Aunos · TEDxWesternU",
+      "source": "TED",
+      "language": "英文",
+      "url": "https://www.ted.com/talks/marjorie_aunos_what_we_can_learn_from_parents_with_disabilities",
+      "year": 2026,
+      "seconds": 888,
+      "track": "历史精选",
+      "addedAt": "2026-12-27",
+      "topics": [
+        "人生纪实"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=ted-aunos-2026",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
+    {
+      "id": "Q1lL-hXO27Q",
+      "cat": "思考与选择",
+      "kind": "人物访谈",
+      "name": "问磁铁为什么相吸，费曼怎么讲起了姑妈住院？",
+      "title": "Feynman: Magnets (and Why?)  FUN TO IMAGINE  4/ higher quality version!",
+      "intro": "1983 年，采访者追问两块磁铁之间到底发生了什么。费曼举了个例子。米妮姑妈为什么住院？她在冰上滑倒，摔伤了髋部。这个解释你大概能接受。换个对地球一无所知的外星人呢？",
+      "note": "听到橡皮筋的比喻时，试着再追问一次，橡皮筋为什么会缩回去？看费曼怎么绕回了原来的难题。也别放过他自己的解释。片中谈到冰为什么滑，后来的实验发现，只靠压力融冰解释不了所有情况。",
+      "channel": "Christopher Sykes",
+      "source": "YouTube",
+      "language": "英文",
+      "url": "https://www.youtube.com/watch?v=Q1lL-hXO27Q",
+      "year": 2018,
+      "seconds": 455,
+      "track": "历史精选",
+      "addedAt": "2026-12-27",
+      "topics": [
+        "思考与选择",
+        "人物访谈"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=Q1lL-hXO27Q",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
     {
       "id": "lu-hong-2020",
       "cat": "投资与商业",
