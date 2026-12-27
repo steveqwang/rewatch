@@ -2,9 +2,55 @@
   "version": 1,
   "home": "https://steveqwang.github.io/rewatch/",
   "timezone": "Asia/Shanghai",
-  "lastAdded": "2026-12-27",
-  "count": 40,
+  "lastAdded": "2026-12-28",
+  "count": 42,
   "items": [
+    {
+      "id": "hu-jian-2016",
+      "cat": "人生纪实",
+      "kind": "记者讲述",
+      "name": "一年六千元助学金，要扛多少罐煤气？",
+      "title": "[好记者讲好故事]扬州日报 胡俭：我和两位打工仔",
+      "intro": "颜展红每扛一罐煤气挣两元，留出五角给孩子们交学费。记者胡俭跟他扛了一天，累得坐在楼梯口算账。要是六千元全这么攒，得送一万两千罐。",
+      "note": "十年后再去采访，胡俭留意到老颜上六楼要停下来歇几回。再听第二个故事，陈家顺为了弄清一家工厂的用工条件，自己进去干了一个月。要是两人都只打了一通电话，会漏掉什么？",
+      "channel": "央视《好记者讲好故事》",
+      "source": "央视网",
+      "language": "中文",
+      "url": "https://tv.cctv.com/2016/11/09/VIDE9HhA50Qjf8yCnWJdGOBp161109.shtml",
+      "year": 2016,
+      "seconds": 478,
+      "track": "历史精选",
+      "addedAt": "2026-12-28",
+      "topics": [
+        "人生纪实"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=hu-jian-2016",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
+    {
+      "id": "OkmNXy7er84",
+      "cat": "思考与选择",
+      "kind": "数学动画",
+      "name": "球面上随机选四个点，能把球心围住吗？",
+      "title": "The hardest problem on the hardest test",
+      "intro": "在球面上独立、均匀地随机选四个点，连成的四面体有多大概率包住球心？解这道 1992 年的普特南竞赛题，3Blue1Brown 先把球换成圆，拿三个点试了试。",
+      "note": "到 05:11 暂停。球面被分成八块，面积未必相等，怎么才能得到八种等可能的结果？回头看他在圆上做的那次改动，再想想，抛硬币究竟替他选了什么？",
+      "channel": "3Blue1Brown",
+      "source": "YouTube",
+      "language": "英文",
+      "url": "https://www.youtube.com/watch?v=OkmNXy7er84",
+      "year": 2017,
+      "seconds": 675,
+      "track": "历史精选",
+      "addedAt": "2026-12-28",
+      "topics": [
+        "思考与选择"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=OkmNXy7er84",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
     {
       "id": "ted-aunos-2026",
       "cat": "人生纪实",
