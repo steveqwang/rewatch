@@ -2,9 +2,55 @@
   "version": 1,
   "home": "https://steveqwang.github.io/rewatch/",
   "timezone": "Asia/Shanghai",
-  "lastAdded": "2026-12-29",
-  "count": 46,
+  "lastAdded": "2026-12-30",
+  "count": 48,
   "items": [
+    {
+      "id": "e319QXcwFu8",
+      "cat": "技术与工程",
+      "kind": "新闻专题",
+      "name": "三十美元的按钮坏了，轮椅为什么要停几周？",
+      "title": "Wheelchair users fight for the right to repair their devices",
+      "intro": "布鲁斯靠电动轮椅出门。椅子上有个三十美元的按钮，坏了就没法操控，过去要等几周才换得上。妻子罗宾私下买来零件，又被警告这样做会失去保修。",
+      "note": "科罗拉多州 2022 年立法后，罗宾可以自己买按钮、自己换。可记者来访前两周，轮椅的倾斜机构又坏了。零件五百美元，走不了保险，还得找到会装的人。行业代表说，维修慢也卡在保险审批上。看的时候分开记一记，哪些麻烦是厂家不给零件造成的，哪些有了零件也解决不了？",
+      "channel": "PBS NewsHour",
+      "source": "YouTube",
+      "language": "英文",
+      "url": "https://www.youtube.com/watch?v=e319QXcwFu8",
+      "year": 2026,
+      "seconds": 577,
+      "track": "当日新作",
+      "addedAt": "2026-12-30",
+      "topics": [
+        "技术与工程"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=e319QXcwFu8",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
+    {
+      "id": "BickMFHAZR0",
+      "cat": "技术与工程",
+      "kind": "原理讲解",
+      "name": "吸管最多把水吸到十米，百米高的树怎么喝水？",
+      "title": "How Trees Bend the Laws of Physics",
+      "intro": "竖起一根长吸管，水吸到十米左右就再也上不去了。有些树高过一百米，水照样到得了树梢。主讲人拿这个问题去问几位做科普的朋友，再把听来的猜测一条条推翻。",
+      "note": "先别急着听答案，自己猜一个。然后留意他在哪一步发现，把大家卡住的是一个谁都没怀疑过的前提。片中说树的输水管里没有气泡，其实干旱和霜冻都可能让水柱断开，气泡会堵住管道。那树要怎么做，才不会因为一处堵塞就整棵缺水？",
+      "channel": "Veritasium",
+      "source": "YouTube",
+      "language": "英文",
+      "url": "https://www.youtube.com/watch?v=BickMFHAZR0",
+      "year": 2012,
+      "seconds": 443,
+      "track": "历史精选",
+      "addedAt": "2026-12-30",
+      "topics": [
+        "技术与工程"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=BickMFHAZR0",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
     {
       "id": "jiang-mengnan-2022",
       "cat": "人生纪实",
