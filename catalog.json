@@ -3,7 +3,7 @@
   "home": "https://steveqwang.github.io/rewatch/",
   "timezone": "Asia/Shanghai",
   "lastAdded": "2026-12-29",
-  "count": 44,
+  "count": 46,
   "items": [
     {
       "id": "jiang-mengnan-2022",
@@ -48,6 +48,52 @@
         "投资与商业"
       ],
       "detailUrl": "https://steveqwang.github.io/rewatch/?film=ted-benartzi-2012",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
+    {
+      "id": "daba-laile-2026",
+      "cat": "投资与商业",
+      "kind": "调查报道",
+      "name": "几家大巴抢同一条线，后来怎么坐下来分账？",
+      "title": "《新闻调查》 20261219 大巴来了",
+      "intro": "刘光豪在老家广东信宜卖网络车票，哪里人多，大巴就开到哪里接客。老牌客运企业有班线车，他有乘客。几家抢了几年生意，最后坐下来商量，车由谁出，票由谁卖，剩下的钱怎么分。",
+      "note": "联营后，出车的按趟收固定费用，卖票的拿代售费，扣掉其他成本，余下的再按股份分。看的时候替每一方想想，哪天车上只坐了一半人，谁会先着急？乘客不用再去客运站了，原来由车站做的安全核验和路边秩序，又该交给谁？",
+      "channel": "央视《新闻调查》",
+      "source": "央视网",
+      "language": "中文",
+      "url": "https://tv.cctv.com/2026/12/19/VIDEBalIYpCi6hV0ooq5F86N261219.shtml",
+      "year": 2026,
+      "seconds": 2633,
+      "track": "历史精选",
+      "addedAt": "2026-12-29",
+      "topics": [
+        "投资与商业"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=daba-laile-2026",
+      "evidence": "编辑选入",
+      "alternateUrl": null
+    },
+    {
+      "id": "_-mBeYC2KGc",
+      "cat": "技术与工程",
+      "kind": "原理讲解",
+      "name": "往窗外排热气的空调，为什么又把热风引进了屋？",
+      "title": "Portable Air Conditioners - Why you shouldn't like them",
+      "intro": "主讲人家里有扇窗，架不稳窗式空调，只好用一台拖着软管的移动空调。机器吸进屋里的空气，给发烫的冷凝器降温，再从软管排到窗外。屋里少掉的那些空气，会从哪里补回来？",
+      "note": "先画一个房间，标出空气从哪里进、从哪里出，再看他比较窗式、单管和双管三种机器。他举例说，标称 8000 BTU 的机器，算上漏进来的热风，实际大约只剩 6000。如果外面只比屋里热一点点，这个差距还会这么大吗？",
+      "channel": "Technology Connections",
+      "source": "YouTube",
+      "language": "英文",
+      "url": "https://www.youtube.com/watch?v=_-mBeYC2KGc",
+      "year": 2019,
+      "seconds": 999,
+      "track": "历史精选",
+      "addedAt": "2026-12-29",
+      "topics": [
+        "技术与工程"
+      ],
+      "detailUrl": "https://steveqwang.github.io/rewatch/?film=_-mBeYC2KGc",
       "evidence": "编辑选入",
       "alternateUrl": null
     },
